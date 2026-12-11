@@ -1,0 +1,2595 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<style>
+@page {
+  size: A4;
+  margin: 16mm 15mm 18mm 15mm;
+}
+body {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 10pt;
+  line-height: 1.48;
+  color: #0f172a;
+}
+.cover {
+  page-break-after: always;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 210mm;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 14mm 14mm;
+  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 45%);
+}
+.cover-top { text-align: center; }
+.uni { font-size: 13pt; font-weight: 700; color: #1e3a8a; letter-spacing: 0.4px; }
+.dept { font-size: 11pt; font-weight: 600; color: #334155; margin-top: 4px; }
+.course { font-size: 12pt; font-weight: 700; color: #0f172a; margin-top: 10mm; }
+.project-title { font-size: 20pt; font-weight: 800; color: #1d4ed8; margin-top: 8px; line-height: 1.25; }
+.project-sub { font-size: 11pt; color: #475569; margin-top: 8px; }
+.meta-box { margin-top: 8mm; }
+.meta-box h3 { font-size: 10.5pt; color: #1e3a8a; margin-bottom: 6px; border-bottom: 1px solid #cbd5e1; padding-bottom: 4px; }
+table { width: 100%; border-collapse: collapse; margin: 8px 0 14px; font-size: 9pt; }
+th, td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: left; vertical-align: top; }
+th { background: #f1f5f9; font-weight: 700; color: #1e293b; }
+h1 { font-size: 15pt; color: #1e3a8a; border-bottom: 2px solid #1d4ed8; padding-bottom: 4px; margin-top: 18px; page-break-after: avoid; }
+h2 { font-size: 12pt; color: #0f172a; margin-top: 14px; margin-bottom: 6px; page-break-after: avoid; }
+h3 { font-size: 10.5pt; color: #1e40af; margin-top: 10px; margin-bottom: 4px; page-break-after: avoid; }
+ul, ol { margin: 4px 0 10px 18px; padding: 0; }
+li { margin-bottom: 3px; }
+.code-block {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-left: 3px solid #1d4ed8;
+  border-radius: 4px;
+  padding: 8px 10px;
+  font-family: Menlo, Monaco, Consolas, monospace;
+  font-size: 7.4pt;
+  line-height: 1.35;
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin-bottom: 12px;
+}
+.schema-grid {
+  display: block;
+}
+.figure {
+  text-align: center;
+  margin: 12px 0 16px;
+  page-break-inside: avoid;
+}
+.figure img {
+  max-width: 100%;
+  max-height: 195mm;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+}
+.caption {
+  font-size: 8.8pt;
+  color: #475569;
+  font-weight: 600;
+  margin-top: 5px;
+}
+.page-break { page-break-before: always; }
+.note-box {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 6px;
+  padding: 9px 12px;
+  margin: 8px 0 12px;
+  font-size: 9.2pt;
+}
+</style>
+</head>
+<body>
+
+<!-- KAPAK SAYFASI -->
+<div class="cover">
+  <div class="cover-top">
+    <div class="uni">SAKARYA ÜNİVERSİTESİ</div>
+    <div class="dept">BİLGİSAYAR VE BİLİŞİM BİLİMLERİ FAKÜLTESİ — BİLGİSAYAR MÜHENDİSLİĞİ BÖLÜMÜ</div>
+    <div class="course">BSM 211 VERİTABANI YÖNETİM SİSTEMLERİ PROJE ÇALIŞMASI</div>
+    <div class="project-title">Emlak ve Gayrimenkul Yönetim Sistemi (EGYS)</div>
+    <div class="project-sub">PostgreSQL 18 (Database-First) ve Java 17 JDBC Tabanlı Web Uygulaması</div>
+  </div>
+
+  <div class="meta-box">
+    <h3>Proje Grubu Bilgileri</h3>
+    <table>
+      <thead>
+        <tr><th>#</th><th>Öğrenci Numarası</th><th>Adı</th><th>Soyadı</th><th>E-posta</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>B251210043</td><td>Abdurrahman Turan</td><td>Özcan</td><td>[E-posta adresi eklenecek]</td></tr>
+<tr><td>2</td><td>[Öğrenci No]</td><td>[2. Üye Adı]</td><td>[Soyadı]</td><td>[E-posta adresi]</td></tr>
+<tr><td>3</td><td>[Öğrenci No]</td><td>[3. Üye Adı (varsa)]</td><td>[Soyadı]</td><td>[E-posta adresi]</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Proje Teknik Özeti</h3>
+    <table>
+      <tbody>
+        <tr><th style="width:32%">Veritabanı Yönetim Sistemi</th><td>PostgreSQL 18 (Database-First Yaklaşımı)</td></tr>
+        <tr><th>Tablo Sayısı ve Kalıtım</th><td>22 Tablo — Ayrık ve Zorunlu Genelleme (gayrimenkul → daire, villa, arsa, isyeri)</td></tr>
+        <tr><th>İşlev / Saklı Yordam &amp; Tetikleyici</th><td>5 Uygulama İşlevi, 6 Tetikleyici Fonksiyonu (9 Tetikleyici)</td></tr>
+        <tr><th>Uygulama Teknolojisi</th><td>OpenJDK 17 (HttpServer + JDBC) ve HTML/CSS/JavaScript Web Arayüzü</td></tr>
+        <tr><th>Kaynak Kod Deposu (GitHub)</th><td>https://github.com/Turan16-k/EGYS</td></tr>
+        <tr><th>Teslim Tarihi</th><td>13 Aralık 2026</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div style="text-align:center; font-size:9pt; color:#64748b;">
+    Sakarya, Aralık 2026
+  </div>
+</div>
+
+<!-- a) UYGULAMANIN KISA TANITIMI VE İŞ KURALLARI -->
+<h1>a) Uygulamanın Kısa Tanıtımı ve İş Kuralları</h1>
+
+<h2>1. Uygulamanın Tanıtımı</h2>
+<p>
+  <strong>Emlak ve Gayrimenkul Yönetim Sistemi (EGYS)</strong>, bir emlak ofisinin gayrimenkul portföyünü,
+  mülkiyet ve yetki süreçlerini, ilanları, müşterileri, gösterim randevularını, satış ve kira sözleşmelerini,
+  kira tahsilatlarını ve danışman komisyonlarını tek bir <strong>PostgreSQL</strong> veritabanı üzerinden
+  yöneten <strong>Database-First</strong> yaklaşımlı bir yazılımdır. Kullanıcı rolleri <em>Yönetici</em>
+  (tüm kayıtlar, kullanıcı yönetimi, raporlar) ve <em>Danışman</em> (kendi ilan, randevu, sözleşme ve komisyonları)
+  olarak ayrılır.
+</p>
+<p>
+  <strong>Temel iş akışı:</strong> Gayrimenkul, hissedarlarıyla kaydedilir → ofis ile mülk sahibi arasında yetki
+  sözleşmesi imzalanır → danışman ilan açar (fiyat değişiklikleri tetikleyici ile geçmişe yazılır) → müşteriler için
+  gösterim randevusu alınır → satış veya kira sözleşmesi imzalanır, ilan otomatik kapanır → kirada aylık ödeme planı
+  oluşur → komisyonlar hesaplanır.
+</p>
+<p>
+  <strong>Uygulama modülleri:</strong> Gayrimenkul, yetki sözleşmesi, ilan, müşteri, randevu, sözleşme/ödeme ve
+  kullanıcı modüllerinin her biri arama, ekleme, silme (veya iptal) ve güncelleme işlemlerini içerir.
+</p>
+
+<h2>2. İş Kuralları</h2>
+<h3>A. Konum</h3>
+<ol>
+  <li>Her şehirde birden çok ilçe bulunur; her ilçe tek bir şehre bağlıdır.</li>
+  <li>Her gayrimenkul tek bir ilçede bulunur.</li>
+</ol>
+<h3>B. Gayrimenkul ve Mülkiyet</h3>
+<ol start="3">
+  <li>Her gayrimenkulün bir veya daha fazla sahibi (hissedarı) olabilir; sahiplik <em>hisse oranı</em> ile tutulur.</li>
+  <li>Bir gayrimenkulün hisse oranlarının toplamı %100 olmalıdır. Bir mülk sahibi birden çok gayrimenkulde hissedar olabilir.</li>
+  <li>Her gayrimenkul daire, villa, arsa veya iş yerinden <strong>yalnızca biri</strong> olmak zorundadır (ayrık ve zorunlu genelleme).</li>
+  <li>Gayrimenkulün metrekaresi sıfırdan büyük olmalıdır.</li>
+  <li>Bir gayrimenkul birden çok özelliğe (klima, balkon, güvenlik vb.) sahip olabilir; bir özellik birden çok gayrimenkulde bulunabilir.</li>
+  <li>Bir gayrimenkulün birden çok fotoğrafı olabilir; her fotoğraf tek bir gayrimenkule aittir.</li>
+  <li>Mülk sahibinin TC kimlik numarası benzersizdir.</li>
+</ol>
+<h3>C. Yetki Sözleşmesi</h3>
+<ol start="10">
+  <li>Bir gayrimenkul için ilan açılabilmesi için o gayrimenkule ait <strong>geçerli (aktif) bir yetki sözleşmesi</strong> bulunmalıdır.</li>
+  <li>Yetki sözleşmesi; imzalayan mülk sahibi, başlangıç ve bitiş tarihi, komisyon oranı ve münhasırlık bilgisini içerir. Bitiş tarihi başlangıçtan sonra olmalıdır.</li>
+  <li>Bir gayrimenkul için aynı anda yalnızca bir aktif yetki sözleşmesi bulunabilir.</li>
+</ol>
+<h3>D. İlan</h3>
+<ol start="13">
+  <li>Bir gayrimenkul zaman içinde birden çok ilana konu olabilir; ancak aynı anda yalnızca <strong>bir aktif ilanı</strong> bulunabilir.</li>
+  <li>İlan tipi “Satılık” veya “Kiralık” olmalıdır; durum “Aktif”, “Kapandı” veya “İptal” değerlerinden biridir.</li>
+  <li>Her ilan tek bir danışmana ve tek bir yetki sözleşmesine bağlıdır. İlan fiyatı sıfırdan büyük olmalıdır.</li>
+  <li>İlan fiyatı değiştiğinde eski ve yeni fiyat, değişiklik tarihi ve değiştiren kullanıcı ile birlikte fiyat geçmişine kaydedilir.</li>
+</ol>
+<h3>E. Randevu</h3>
+<ol start="17">
+  <li>Müşteri, bir ilan için gösterim randevusu alabilir; bir müşteri birden çok randevu alabilir.</li>
+  <li>Bir danışmanın aynı tarih ve saatte birden fazla randevusu olamaz (bir randevu 1 saat sürer, çakışan randevular reddedilir).</li>
+  <li>Randevu durumu “Planlandı”, “Tamamlandı” veya “İptal” olabilir.</li>
+</ol>
+<h3>F. Sözleşme</h3>
+<ol start="20">
+  <li>Bir ilan en fazla bir sözleşmeyle sonuçlanabilir. Her sözleşme bir ilana, bir müşteriye ve bir danışmana bağlıdır.</li>
+  <li>Sözleşme tipi “Satış” veya “Kira” olmalıdır; kira sözleşmesinde bitiş tarihi zorunludur. Depozito yalnızca kira sözleşmesinde bulunabilir.</li>
+  <li>Sözleşme imzalandığında ilan durumu otomatik olarak “Kapandı” olur.</li>
+  <li>Sözleşmeler fiziksel olarak silinmez; durumu “Aktif”, “Sona Erdi” veya “İptal” olarak izlenir.</li>
+</ol>
+<h3>G. Ödeme ve Komisyon</h3>
+<ol start="24">
+  <li>Kira sözleşmesi için sözleşme süresindeki her ay için bir ödeme kaydı oluşturulur; satış sözleşmelerinde ödeme planı oluşturulmaz.</li>
+  <li>Ödeme yapıldığında ödeme tarihi ve ödeme yöntemi girilir, “ödendi” işaretlenir. Vadesi geçen ödemelerde gecikme tutarı hesaplanır.</li>
+  <li>Mali kayıtlar (sözleşme, ödeme, komisyon) silme zinciriyle yok edilmez; ilişkili kaydı olan sözleşme silinemez.</li>
+  <li>Satış sözleşmesinde komisyon, yetki sözleşmesindeki oran üzerinden hem satıcıdan hem alıcıdan alınır (iki kayıt). Kira sözleşmesinde ev sahibinden bir aylık kira bedeli kadar tek komisyon alınır.</li>
+  <li>Her danışmanın bir prim oranı (%) vardır; danışman payı = komisyon tutarı × prim oranı olarak hesaplanır. Bir sözleşmede aynı taraftan yalnızca bir komisyon kaydı bulunur.</li>
+</ol>
+<h3>H. Kullanıcı</h3>
+<ol start="29">
+  <li>Her kullanıcının benzersiz bir kullanıcı adı ve rolü (Yönetici veya Danışman) vardır. Danışman rolündeki kullanıcı bir danışman kaydına bağlıdır.</li>
+  <li>Kullanıcılar silinmez, pasife alınır (geçmiş kayıtların izlenebilirliği için).</li>
+</ol>
+
+<!-- b) VARLIK BAĞINTI MODELİ VE İLİŞKİSEL ŞEMA -->
+<h1 class="page-break">b) Varlık Bağıntı Modeli (Crow’s Foot, Kalıtım) ve İlişkisel Şema</h1>
+
+<h2>1. Kalıtım (Genelleme) Yapısı</h2>
+<p>
+  <strong>Üst tür:</strong> <code>gayrimenkul</code> &nbsp;|&nbsp; <strong>Alt türler:</strong> <code>daire</code>, <code>villa</code>, <code>arsa</code>, <code>isyeri</code>.
+  Genelleme <strong>ayrık (disjoint, d)</strong> ve <strong>zorunlu (total, çift çizgi)</strong> tiptedir: her gayrimenkul alt türlerden
+  tam olarak birine aittir. Her alt tablonun birincil anahtarı (<code>gayrimenkul_id</code>) aynı zamanda üst tabloya
+  <code>ON DELETE CASCADE</code> yabancı anahtardır. Üst tablodaki <code>tur</code> sütunu ayırt edici niteliktir; alt tablo
+  kayıtlarının bu değerle uyumu ve ayrıklık kuralı tetikleyici (<code>fn_trg_alt_tur_dogrula</code>) ile denetlenir.
+</p>
+
+<div class="figure">
+  <img src="file:///Users/trn/Desktop/ads%C4%B1z%20klas%C3%B6r/ders/EGYS/report/er_diyagram.png" alt="Crow's Foot ve Kalıtım Diyagramı" />
+  <div class="caption">Şekil 1: EGYS Varlık Bağıntı / İlişkisel Şema Diyagramı (Crow’s Foot Gösterimi ve Ayrık-Zorunlu Kalıtım)</div>
+</div>
+
+<h2>2. İlişkisel Şema (Metinsel Gösterim — 22 Tablo)</h2>
+<p><em>Gösterim: PK birincil anahtar, FK yabancı anahtar, UQ benzersiz, NN boş olamaz, CK kontrol kısıtı.</em></p>
+<div class="code-block">sehir(sehir_id INT PK, sehir_adi VARCHAR(50) NN UQ)
+ilce(ilce_id INT PK, ilce_adi VARCHAR(50) NN, sehir_id INT NN FK -&gt; sehir(sehir_id), UQ(ilce_adi, sehir_id))
+mulk_sahibi(sahip_id INT PK, ad VARCHAR(50) NN, soyad VARCHAR(50) NN, tc_no CHAR(11) NN UQ, telefon VARCHAR(15) NN, email VARCHAR(100))
+gayrimenkul(gayrimenkul_id INT PK, adres VARCHAR(250) NN, mahalle VARCHAR(80), metrekare NUMERIC(10,2) NN CK(&gt;0), bina_yasi INT CK(&gt;=0), tur VARCHAR(10) NN CK(IN ('Daire','Villa','Arsa','Isyeri')), kayit_tarihi DATE NN, ilce_id INT NN FK -&gt; ilce(ilce_id))
+daire(gayrimenkul_id INT PK FK -&gt; gayrimenkul ON DELETE CASCADE, kat_no INT NN, oda_sayisi VARCHAR(10) NN, asansor_var_mi BOOLEAN NN, esyali_mi BOOLEAN NN)
+villa(gayrimenkul_id INT PK FK -&gt; gayrimenkul ON DELETE CASCADE, bahce_m2 NUMERIC(10,2), havuz_var_mi BOOLEAN NN, kat_sayisi INT NN CK(&gt;0), oda_sayisi VARCHAR(10) NN)
+arsa(gayrimenkul_id INT PK FK -&gt; gayrimenkul ON DELETE CASCADE, imar_durumu VARCHAR(30) NN, ada_no VARCHAR(10) NN, parsel_no VARCHAR(10) NN)
+isyeri(gayrimenkul_id INT PK FK -&gt; gayrimenkul ON DELETE CASCADE, isyeri_tipi VARCHAR(30) NN, vitrin_var_mi BOOLEAN NN, depo_var_mi BOOLEAN NN)
+gayrimenkul_sahiplik(gayrimenkul_id INT FK -&gt; gayrimenkul ON DELETE CASCADE, sahip_id INT FK -&gt; mulk_sahibi, hisse_orani NUMERIC(5,2) NN CK(&gt;0 AND &lt;=100), PK(gayrimenkul_id, sahip_id))
+ozellik(ozellik_id INT PK, ozellik_adi VARCHAR(50) NN UQ)
+gayrimenkul_ozellik(gayrimenkul_id INT FK -&gt; gayrimenkul ON DELETE CASCADE, ozellik_id INT FK -&gt; ozellik, PK(gayrimenkul_id, ozellik_id))
+fotograf(foto_id INT PK, gayrimenkul_id INT NN FK -&gt; gayrimenkul ON DELETE CASCADE, dosya_yolu VARCHAR(250) NN, yuklenme_tarihi TIMESTAMP NN)
+danisman(danisman_id INT PK, ad VARCHAR(50) NN, soyad VARCHAR(50) NN, telefon VARCHAR(15) NN, email VARCHAR(100) NN UQ, prim_orani NUMERIC(5,2) NN CK(0..100), ise_giris_tarihi DATE NN)
+kullanici(kullanici_id INT PK, kullanici_adi VARCHAR(40) NN UQ, sifre_hash VARCHAR(255) NN, rol VARCHAR(10) NN CK(IN ('Yonetici','Danisman')), danisman_id INT UQ FK -&gt; danisman, aktif_mi BOOLEAN NN, son_giris TIMESTAMP)
+musteri(musteri_id INT PK, ad VARCHAR(50) NN, soyad VARCHAR(50) NN, telefon VARCHAR(15) NN, email VARCHAR(100), musteri_tipi VARCHAR(10) NN CK(IN ('Alici','Kiraci','Her_ikisi')))
+yetki_sozlesmesi(yetki_id INT PK, gayrimenkul_id INT NN FK -&gt; gayrimenkul, sahip_id INT NN FK -&gt; mulk_sahibi, baslangic_tarihi DATE NN, bitis_tarihi DATE NN, komisyon_orani NUMERIC(5,2) NN, munhasir_mi BOOLEAN NN, durum VARCHAR(10) NN)
+ilan(ilan_id INT PK, gayrimenkul_id INT NN FK -&gt; gayrimenkul, danisman_id INT NN FK -&gt; danisman, yetki_id INT NN FK -&gt; yetki_sozlesmesi, ilan_tipi VARCHAR(10) NN, fiyat NUMERIC(14,2) NN CK(&gt;0), durum VARCHAR(10) NN, ilan_tarihi DATE NN)
+ilan_fiyat_gecmisi(gecmis_id INT PK, ilan_id INT NN FK -&gt; ilan, eski_fiyat NUMERIC(14,2) NN, yeni_fiyat NUMERIC(14,2) NN, degisim_tarihi TIMESTAMP NN, degistiren_id INT FK -&gt; kullanici)
+randevu(randevu_id INT PK, ilan_id INT NN FK -&gt; ilan, musteri_id INT NN FK -&gt; musteri, danisman_id INT NN FK -&gt; danisman, randevu_zamani TIMESTAMP NN, durum VARCHAR(12) NN, UQ(danisman_id, randevu_zamani))
+sozlesme(sozlesme_id INT PK, ilan_id INT NN UQ FK -&gt; ilan, musteri_id INT NN FK -&gt; musteri, danisman_id INT NN FK -&gt; danisman, sozlesme_tipi VARCHAR(10) NN, tutar NUMERIC(14,2) NN CK(&gt;0), depozito NUMERIC(14,2), imza_tarihi DATE NN, bitis_tarihi DATE, durum VARCHAR(10) NN)
+odeme(odeme_id INT PK, sozlesme_id INT NN FK -&gt; sozlesme, vade_tarihi DATE NN, tutar NUMERIC(14,2) NN CK(&gt;0), odendi_mi BOOLEAN NN, odeme_tarihi DATE, odeme_yontemi VARCHAR(10), gecikme_tutari NUMERIC(14,2) NN)
+komisyon(komisyon_id INT PK, sozlesme_id INT NN FK -&gt; sozlesme, danisman_id INT NN FK -&gt; danisman, taraf VARCHAR(10) NN, tutar NUMERIC(14,2) NN, danisman_payi NUMERIC(14,2) NN, hesap_tarihi DATE NN, UQ(sozlesme_id, taraf))
+
+Kısmi Benzersiz İndeksler:
+- CREATE UNIQUE INDEX uq_ilan_aktif ON ilan(gayrimenkul_id) WHERE durum = 'Aktif';
+- CREATE UNIQUE INDEX uq_yetki_aktif ON yetki_sozlesmesi(gayrimenkul_id) WHERE durum = 'Aktif';</div>
+
+<!-- c) VERİTABANINI VE VERİLERİ OLUŞTURAN SQL İFADELERİ -->
+<h1 class="page-break">c) Veritabanını Verilerle Birlikte Oluşturan SQL İfadeleri</h1>
+<p>
+  Veritabanı, PostgreSQL 18 üzerinde <strong>Database-First</strong> yaklaşımıyla dört modüler SQL betiği halinde
+  hazırlanmıştır (tüm betikler birleşik olarak <code>sql/egys_full.sql</code> dosyasında da mevcuttur).
+</p>
+
+<h2>1. Tablo, Kısıt ve İndeks Tanımları (01_schema.sql)</h2>
+<div class="code-block">-- ============================================================================
+-- EMLAK VE GAYRİMENKUL YÖNETİM SİSTEMİ (EGYS)
+-- BSM 211 Veritabanı Yönetim Sistemleri - Proje Çalışması
+-- 01_schema.sql : Veritabanı Şeması (22 Tablo + Kısıtlar + İndeksler)
+-- PostgreSQL 18 uyumlu, Database-First yaklaşımı
+-- ============================================================================
+
+-- Mevcut tabloları temiz başlangıç için ters bağımlılık sırasıyla kaldır
+DROP TABLE IF EXISTS komisyon CASCADE;
+DROP TABLE IF EXISTS odeme CASCADE;
+DROP TABLE IF EXISTS sozlesme CASCADE;
+DROP TABLE IF EXISTS randevu CASCADE;
+DROP TABLE IF EXISTS ilan_fiyat_gecmisi CASCADE;
+DROP TABLE IF EXISTS ilan CASCADE;
+DROP TABLE IF EXISTS yetki_sozlesmesi CASCADE;
+DROP TABLE IF EXISTS musteri CASCADE;
+DROP TABLE IF EXISTS kullanici CASCADE;
+DROP TABLE IF EXISTS danisman CASCADE;
+DROP TABLE IF EXISTS fotograf CASCADE;
+DROP TABLE IF EXISTS gayrimenkul_ozellik CASCADE;
+DROP TABLE IF EXISTS ozellik CASCADE;
+DROP TABLE IF EXISTS gayrimenkul_sahiplik CASCADE;
+DROP TABLE IF EXISTS isyeri CASCADE;
+DROP TABLE IF EXISTS arsa CASCADE;
+DROP TABLE IF EXISTS villa CASCADE;
+DROP TABLE IF EXISTS daire CASCADE;
+DROP TABLE IF EXISTS gayrimenkul CASCADE;
+DROP TABLE IF EXISTS mulk_sahibi CASCADE;
+DROP TABLE IF EXISTS ilce CASCADE;
+DROP TABLE IF EXISTS sehir CASCADE;
+
+-- 1. ŞEHİR
+CREATE TABLE sehir (
+    sehir_id   SERIAL PRIMARY KEY,
+    sehir_adi  VARCHAR(50) NOT NULL UNIQUE
+);
+
+-- 2. İLÇE
+CREATE TABLE ilce (
+    ilce_id    SERIAL PRIMARY KEY,
+    ilce_adi   VARCHAR(50) NOT NULL,
+    sehir_id   INT NOT NULL REFERENCES sehir(sehir_id),
+    CONSTRAINT uq_ilce_sehir UNIQUE (ilce_adi, sehir_id)
+);
+
+-- 3. MÜLK SAHİBİ
+CREATE TABLE mulk_sahibi (
+    sahip_id   SERIAL PRIMARY KEY,
+    ad         VARCHAR(50) NOT NULL,
+    soyad      VARCHAR(50) NOT NULL,
+    tc_no      CHAR(11) NOT NULL UNIQUE,
+    telefon    VARCHAR(15) NOT NULL,
+    email      VARCHAR(100)
+);
+
+-- 4. GAYRİMENKUL (ÜST TÜR - Supertype)
+CREATE TABLE gayrimenkul (
+    gayrimenkul_id  SERIAL PRIMARY KEY,
+    adres           VARCHAR(250) NOT NULL,
+    mahalle         VARCHAR(80),
+    metrekare       NUMERIC(10,2) NOT NULL CHECK (metrekare &gt; 0),
+    bina_yasi       INT CHECK (bina_yasi &gt;= 0),
+    tur             VARCHAR(10) NOT NULL CHECK (tur IN (&#x27;Daire&#x27;, &#x27;Villa&#x27;, &#x27;Arsa&#x27;, &#x27;Isyeri&#x27;)),
+    kayit_tarihi    DATE NOT NULL DEFAULT CURRENT_DATE,
+    ilce_id         INT NOT NULL REFERENCES ilce(ilce_id)
+);
+
+-- 5. DAİRE (ALT TÜR - Subtype)
+CREATE TABLE daire (
+    gayrimenkul_id  INT PRIMARY KEY REFERENCES gayrimenkul(gayrimenkul_id) ON DELETE CASCADE,
+    kat_no          INT NOT NULL,
+    oda_sayisi      VARCHAR(10) NOT NULL,
+    asansor_var_mi  BOOLEAN NOT NULL DEFAULT FALSE,
+    esyali_mi       BOOLEAN NOT NULL DEFAULT FALSE
+);
+
+-- 6. VİLLA (ALT TÜR - Subtype)
+CREATE TABLE villa (
+    gayrimenkul_id  INT PRIMARY KEY REFERENCES gayrimenkul(gayrimenkul_id) ON DELETE CASCADE,
+    bahce_m2        NUMERIC(10,2) DEFAULT 0 CHECK (bahce_m2 &gt;= 0),
+    havuz_var_mi    BOOLEAN NOT NULL DEFAULT FALSE,
+    kat_sayisi      INT NOT NULL CHECK (kat_sayisi &gt; 0),
+    oda_sayisi      VARCHAR(10) NOT NULL
+);
+
+-- 7. ARSA (ALT TÜR - Subtype)
+CREATE TABLE arsa (
+    gayrimenkul_id  INT PRIMARY KEY REFERENCES gayrimenkul(gayrimenkul_id) ON DELETE CASCADE,
+    imar_durumu     VARCHAR(30) NOT NULL,
+    ada_no          VARCHAR(10) NOT NULL,
+    parsel_no       VARCHAR(10) NOT NULL
+);
+
+-- 8. İŞ YERİ (ALT TÜR - Subtype)
+CREATE TABLE isyeri (
+    gayrimenkul_id  INT PRIMARY KEY REFERENCES gayrimenkul(gayrimenkul_id) ON DELETE CASCADE,
+    isyeri_tipi     VARCHAR(30) NOT NULL,
+    vitrin_var_mi   BOOLEAN NOT NULL DEFAULT FALSE,
+    depo_var_mi     BOOLEAN NOT NULL DEFAULT FALSE
+);
+
+-- 9. GAYRİMENKUL SAHİPLİK (Hisseli Mülkiyet)
+CREATE TABLE gayrimenkul_sahiplik (
+    gayrimenkul_id  INT REFERENCES gayrimenkul(gayrimenkul_id) ON DELETE CASCADE,
+    sahip_id        INT REFERENCES mulk_sahibi(sahip_id),
+    hisse_orani     NUMERIC(5,2) NOT NULL CHECK (hisse_orani &gt; 0 AND hisse_orani &lt;= 100),
+    PRIMARY KEY (gayrimenkul_id, sahip_id)
+);
+
+-- 10. ÖZELLİK
+CREATE TABLE ozellik (
+    ozellik_id   SERIAL PRIMARY KEY,
+    ozellik_adi  VARCHAR(50) NOT NULL UNIQUE
+);
+
+-- 11. GAYRİMENKUL ÖZELLİK (Çoka-Çok)
+CREATE TABLE gayrimenkul_ozellik (
+    gayrimenkul_id  INT REFERENCES gayrimenkul(gayrimenkul_id) ON DELETE CASCADE,
+    ozellik_id      INT REFERENCES ozellik(ozellik_id),
+    PRIMARY KEY (gayrimenkul_id, ozellik_id)
+);
+
+-- 12. FOTOĞRAF
+CREATE TABLE fotograf (
+    foto_id          SERIAL PRIMARY KEY,
+    gayrimenkul_id   INT NOT NULL REFERENCES gayrimenkul(gayrimenkul_id) ON DELETE CASCADE,
+    dosya_yolu       VARCHAR(250) NOT NULL,
+    yuklenme_tarihi  TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 13. DANIŞMAN
+CREATE TABLE danisman (
+    danisman_id       SERIAL PRIMARY KEY,
+    ad                VARCHAR(50) NOT NULL,
+    soyad             VARCHAR(50) NOT NULL,
+    telefon           VARCHAR(15) NOT NULL,
+    email             VARCHAR(100) NOT NULL UNIQUE,
+    prim_orani        NUMERIC(5,2) NOT NULL CHECK (prim_orani BETWEEN 0 AND 100),
+    ise_giris_tarihi  DATE NOT NULL
+);
+
+-- 14. KULLANICI (Rol Bazlı Giriş)
+CREATE TABLE kullanici (
+    kullanici_id   SERIAL PRIMARY KEY,
+    kullanici_adi  VARCHAR(40) NOT NULL UNIQUE,
+    sifre_hash     VARCHAR(255) NOT NULL,
+    rol            VARCHAR(10) NOT NULL CHECK (rol IN (&#x27;Yonetici&#x27;, &#x27;Danisman&#x27;)),
+    danisman_id    INT UNIQUE REFERENCES danisman(danisman_id),
+    aktif_mi       BOOLEAN NOT NULL DEFAULT TRUE,
+    son_giris      TIMESTAMP,
+    CONSTRAINT chk_kullanici_danisman CHECK (rol = &#x27;Yonetici&#x27; OR danisman_id IS NOT NULL)
+);
+
+-- 15. MÜŞTERİ
+CREATE TABLE musteri (
+    musteri_id    SERIAL PRIMARY KEY,
+    ad            VARCHAR(50) NOT NULL,
+    soyad         VARCHAR(50) NOT NULL,
+    telefon       VARCHAR(15) NOT NULL,
+    email         VARCHAR(100),
+    musteri_tipi  VARCHAR(10) NOT NULL CHECK (musteri_tipi IN (&#x27;Alici&#x27;, &#x27;Kiraci&#x27;, &#x27;Her_ikisi&#x27;))
+);
+
+-- 16. YETKİ SÖZLEŞMESİ
+CREATE TABLE yetki_sozlesmesi (
+    yetki_id          SERIAL PRIMARY KEY,
+    gayrimenkul_id    INT NOT NULL REFERENCES gayrimenkul(gayrimenkul_id),
+    sahip_id          INT NOT NULL REFERENCES mulk_sahibi(sahip_id),
+    baslangic_tarihi  DATE NOT NULL,
+    bitis_tarihi      DATE NOT NULL,
+    komisyon_orani    NUMERIC(5,2) NOT NULL CHECK (komisyon_orani BETWEEN 0 AND 100),
+    munhasir_mi       BOOLEAN NOT NULL DEFAULT FALSE,
+    durum             VARCHAR(10) NOT NULL DEFAULT &#x27;Aktif&#x27;
+                      CHECK (durum IN (&#x27;Aktif&#x27;, &#x27;Sona_erdi&#x27;, &#x27;Iptal&#x27;)),
+    CONSTRAINT chk_yetki_tarih CHECK (bitis_tarihi &gt; baslangic_tarihi)
+);
+
+-- 17. İLAN
+CREATE TABLE ilan (
+    ilan_id         SERIAL PRIMARY KEY,
+    gayrimenkul_id  INT NOT NULL REFERENCES gayrimenkul(gayrimenkul_id),
+    danisman_id     INT NOT NULL REFERENCES danisman(danisman_id),
+    yetki_id        INT NOT NULL REFERENCES yetki_sozlesmesi(yetki_id),
+    ilan_tipi       VARCHAR(10) NOT NULL CHECK (ilan_tipi IN (&#x27;Satilik&#x27;, &#x27;Kiralik&#x27;)),
+    fiyat           NUMERIC(14,2) NOT NULL CHECK (fiyat &gt; 0),
+    durum           VARCHAR(10) NOT NULL DEFAULT &#x27;Aktif&#x27;
+                    CHECK (durum IN (&#x27;Aktif&#x27;, &#x27;Kapandi&#x27;, &#x27;Iptal&#x27;)),
+    ilan_tarihi     DATE NOT NULL DEFAULT CURRENT_DATE
+);
+
+-- 18. İLAN FİYAT GEÇMİŞİ
+CREATE TABLE ilan_fiyat_gecmisi (
+    gecmis_id       SERIAL PRIMARY KEY,
+    ilan_id         INT NOT NULL REFERENCES ilan(ilan_id),
+    eski_fiyat      NUMERIC(14,2) NOT NULL,
+    yeni_fiyat      NUMERIC(14,2) NOT NULL,
+    degisim_tarihi  TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    degistiren_id   INT REFERENCES kullanici(kullanici_id)
+);
+
+-- 19. RANDEVU
+CREATE TABLE randevu (
+    randevu_id      SERIAL PRIMARY KEY,
+    ilan_id         INT NOT NULL REFERENCES ilan(ilan_id),
+    musteri_id      INT NOT NULL REFERENCES musteri(musteri_id),
+    danisman_id     INT NOT NULL REFERENCES danisman(danisman_id),
+    randevu_zamani  TIMESTAMP NOT NULL,
+    durum           VARCHAR(12) NOT NULL DEFAULT &#x27;Planlandi&#x27;
+                    CHECK (durum IN (&#x27;Planlandi&#x27;, &#x27;Tamamlandi&#x27;, &#x27;Iptal&#x27;)),
+    CONSTRAINT uq_randevu_danisman_zaman UNIQUE (danisman_id, randevu_zamani)
+);
+
+-- 20. SÖZLEŞME
+CREATE TABLE sozlesme (
+    sozlesme_id    SERIAL PRIMARY KEY,
+    ilan_id        INT NOT NULL UNIQUE REFERENCES ilan(ilan_id),
+    musteri_id     INT NOT NULL REFERENCES musteri(musteri_id),
+    danisman_id    INT NOT NULL REFERENCES danisman(danisman_id),
+    sozlesme_tipi  VARCHAR(10) NOT NULL CHECK (sozlesme_tipi IN (&#x27;Satis&#x27;, &#x27;Kira&#x27;)),
+    tutar          NUMERIC(14,2) NOT NULL CHECK (tutar &gt; 0),
+    depozito       NUMERIC(14,2) CHECK (depozito &gt;= 0),
+    imza_tarihi    DATE NOT NULL DEFAULT CURRENT_DATE,
+    bitis_tarihi   DATE,
+    durum          VARCHAR(10) NOT NULL DEFAULT &#x27;Aktif&#x27;
+                   CHECK (durum IN (&#x27;Aktif&#x27;, &#x27;Sona_erdi&#x27;, &#x27;Iptal&#x27;)),
+    CONSTRAINT chk_sozlesme_satis_null CHECK (sozlesme_tipi = &#x27;Kira&#x27; OR (bitis_tarihi IS NULL AND depozito IS NULL)),
+    CONSTRAINT chk_sozlesme_kira_bitis CHECK (sozlesme_tipi = &#x27;Satis&#x27; OR bitis_tarihi IS NOT NULL)
+);
+
+-- 21. ÖDEME
+CREATE TABLE odeme (
+    odeme_id        SERIAL PRIMARY KEY,
+    sozlesme_id     INT NOT NULL REFERENCES sozlesme(sozlesme_id),
+    vade_tarihi     DATE NOT NULL,
+    tutar           NUMERIC(14,2) NOT NULL CHECK (tutar &gt; 0),
+    odendi_mi       BOOLEAN NOT NULL DEFAULT FALSE,
+    odeme_tarihi    DATE,
+    odeme_yontemi   VARCHAR(10) CHECK (odeme_yontemi IN (&#x27;Nakit&#x27;, &#x27;Havale&#x27;, &#x27;Kart&#x27;)),
+    gecikme_tutari  NUMERIC(14,2) NOT NULL DEFAULT 0 CHECK (gecikme_tutari &gt;= 0)
+);
+
+-- 22. KOMİSYON
+CREATE TABLE komisyon (
+    komisyon_id    SERIAL PRIMARY KEY,
+    sozlesme_id    INT NOT NULL REFERENCES sozlesme(sozlesme_id),
+    danisman_id    INT NOT NULL REFERENCES danisman(danisman_id),
+    taraf          VARCHAR(10) NOT NULL CHECK (taraf IN (&#x27;Satici&#x27;, &#x27;Alici&#x27;, &#x27;Ev_sahibi&#x27;)),
+    tutar          NUMERIC(14,2) NOT NULL CHECK (tutar &gt;= 0),
+    danisman_payi  NUMERIC(14,2) NOT NULL CHECK (danisman_payi &gt;= 0),
+    hesap_tarihi   DATE NOT NULL DEFAULT CURRENT_DATE,
+    CONSTRAINT uq_komisyon_sozlesme_taraf UNIQUE (sozlesme_id, taraf)
+);
+
+-- Kısmi benzersiz indeksler (İş Kuralı 12 ve 13)
+CREATE UNIQUE INDEX uq_ilan_aktif ON ilan(gayrimenkul_id) WHERE durum = &#x27;Aktif&#x27;;
+CREATE UNIQUE INDEX uq_yetki_aktif ON yetki_sozlesmesi(gayrimenkul_id) WHERE durum = &#x27;Aktif&#x27;;
+
+-- Arama ve birleştirme başarımı için indeksler
+CREATE INDEX idx_gayrimenkul_ilce_tur ON gayrimenkul(ilce_id, tur);
+CREATE INDEX idx_ilan_durum_tip ON ilan(durum, ilan_tipi);
+CREATE INDEX idx_randevu_danisman_zaman ON randevu(danisman_id, randevu_zamani);
+CREATE INDEX idx_odeme_sozlesme_vade ON odeme(sozlesme_id, vade_tarihi);
+</div>
+
+<h2>2. İşlevler / Saklı Yordamlar (02_functions.sql)</h2>
+<div class="code-block">-- ============================================================================
+-- EMLAK VE GAYRİMENKUL YÖNETİM SİSTEMİ (EGYS)
+-- 02_functions.sql : Uygulama İşlevleri / Saklı Yordamlar (Tetikleyiciler Hariç)
+-- ============================================================================
+
+-- 1. İŞLEV: Gayrimenkul + Alt Tür (Kalıtım) + İlk Mülk Sahibi Hissesi Ekleme
+CREATE OR REPLACE FUNCTION fn_gayrimenkul_ekle(
+    p_adres          VARCHAR,
+    p_mahalle        VARCHAR,
+    p_metrekare      NUMERIC,
+    p_bina_yasi      INT,
+    p_tur            VARCHAR,
+    p_ilce_id        INT,
+    p_sahip_id       INT,
+    p_hisse_orani    NUMERIC DEFAULT 100.00,
+    -- Daire parametreleri
+    p_kat_no         INT DEFAULT NULL,
+    p_oda_sayisi     VARCHAR DEFAULT NULL,
+    p_asansor_var_mi BOOLEAN DEFAULT FALSE,
+    p_esyali_mi      BOOLEAN DEFAULT FALSE,
+    -- Villa parametreleri
+    p_bahce_m2       NUMERIC DEFAULT 0,
+    p_havuz_var_mi   BOOLEAN DEFAULT FALSE,
+    p_kat_sayisi     INT DEFAULT NULL,
+    -- Arsa parametreleri
+    p_imar_durumu    VARCHAR DEFAULT NULL,
+    p_ada_no         VARCHAR DEFAULT NULL,
+    p_parsel_no      VARCHAR DEFAULT NULL,
+    -- İş yeri parametreleri
+    p_isyeri_tipi    VARCHAR DEFAULT NULL,
+    p_vitrin_var_mi  BOOLEAN DEFAULT FALSE,
+    p_depo_var_mi    BOOLEAN DEFAULT FALSE
+)
+RETURNS INT
+LANGUAGE plpgsql
+AS $$
+DECLARE
+    v_gayrimenkul_id INT;
+BEGIN
+    INSERT INTO gayrimenkul (adres, mahalle, metrekare, bina_yasi, tur, ilce_id)
+    VALUES (p_adres, p_mahalle, p_metrekare, p_bina_yasi, p_tur, p_ilce_id)
+    RETURNING gayrimenkul_id INTO v_gayrimenkul_id;
+
+    IF p_tur = &#x27;Daire&#x27; THEN
+        INSERT INTO daire (gayrimenkul_id, kat_no, oda_sayisi, asansor_var_mi, esyali_mi)
+        VALUES (
+            v_gayrimenkul_id,
+            COALESCE(p_kat_no, 1),
+            COALESCE(NULLIF(TRIM(p_oda_sayisi), &#x27;&#x27;), &#x27;2+1&#x27;),
+            COALESCE(p_asansor_var_mi, FALSE),
+            COALESCE(p_esyali_mi, FALSE)
+        );
+    ELSIF p_tur = &#x27;Villa&#x27; THEN
+        INSERT INTO villa (gayrimenkul_id, bahce_m2, havuz_var_mi, kat_sayisi, oda_sayisi)
+        VALUES (
+            v_gayrimenkul_id,
+            COALESCE(p_bahce_m2, 0),
+            COALESCE(p_havuz_var_mi, FALSE),
+            COALESCE(p_kat_sayisi, 2),
+            COALESCE(NULLIF(TRIM(p_oda_sayisi), &#x27;&#x27;), &#x27;4+1&#x27;)
+        );
+    ELSIF p_tur = &#x27;Arsa&#x27; THEN
+        INSERT INTO arsa (gayrimenkul_id, imar_durumu, ada_no, parsel_no)
+        VALUES (
+            v_gayrimenkul_id,
+            COALESCE(NULLIF(TRIM(p_imar_durumu), &#x27;&#x27;), &#x27;Konut&#x27;),
+            COALESCE(NULLIF(TRIM(p_ada_no), &#x27;&#x27;), &#x27;101&#x27;),
+            COALESCE(NULLIF(TRIM(p_parsel_no), &#x27;&#x27;), &#x27;1&#x27;)
+        );
+    ELSIF p_tur = &#x27;Isyeri&#x27; THEN
+        INSERT INTO isyeri (gayrimenkul_id, isyeri_tipi, vitrin_var_mi, depo_var_mi)
+        VALUES (
+            v_gayrimenkul_id,
+            COALESCE(NULLIF(TRIM(p_isyeri_tipi), &#x27;&#x27;), &#x27;Dükkan&#x27;),
+            COALESCE(p_vitrin_var_mi, FALSE),
+            COALESCE(p_depo_var_mi, FALSE)
+        );
+    ELSE
+        RAISE EXCEPTION &#x27;Geçersiz gayrimenkul türü: %&#x27;, p_tur;
+    END IF;
+
+    IF p_sahip_id IS NOT NULL THEN
+        INSERT INTO gayrimenkul_sahiplik (gayrimenkul_id, sahip_id, hisse_orani)
+        VALUES (v_gayrimenkul_id, p_sahip_id, COALESCE(p_hisse_orani, 100.00));
+    END IF;
+
+    RETURN v_gayrimenkul_id;
+END;
+$$;
+
+
+-- 2. İŞLEV: Geçerli Yetki Sözleşmesi Kontrolü ile İlan Yayınlama
+CREATE OR REPLACE FUNCTION fn_ilan_yayinla(
+    p_gayrimenkul_id INT,
+    p_danisman_id    INT,
+    p_ilan_tipi      VARCHAR,
+    p_fiyat          NUMERIC
+)
+RETURNS INT
+LANGUAGE plpgsql
+AS $$
+DECLARE
+    v_yetki_id INT;
+    v_ilan_id  INT;
+BEGIN
+    SELECT yetki_id
+    INTO v_yetki_id
+    FROM yetki_sozlesmesi
+    WHERE gayrimenkul_id = p_gayrimenkul_id
+      AND durum = &#x27;Aktif&#x27;
+      AND CURRENT_DATE BETWEEN baslangic_tarihi AND bitis_tarihi
+    LIMIT 1;
+
+    IF v_yetki_id IS NULL THEN
+        RAISE EXCEPTION &#x27;Gayrimenkul (ID: %) için geçerli ve aktif bir yetki sözleşmesi bulunamadı.&#x27;, p_gayrimenkul_id;
+    END IF;
+
+    IF EXISTS (
+        SELECT 1 FROM ilan WHERE gayrimenkul_id = p_gayrimenkul_id AND durum = &#x27;Aktif&#x27;
+    ) THEN
+        RAISE EXCEPTION &#x27;Bu gayrimenkul için zaten aktif bir ilan bulunmaktadır.&#x27;;
+    END IF;
+
+    INSERT INTO ilan (gayrimenkul_id, danisman_id, yetki_id, ilan_tipi, fiyat, durum, ilan_tarihi)
+    VALUES (p_gayrimenkul_id, p_danisman_id, v_yetki_id, p_ilan_tipi, p_fiyat, &#x27;Aktif&#x27;, CURRENT_DATE)
+    RETURNING ilan_id INTO v_ilan_id;
+
+    RETURN v_ilan_id;
+END;
+$$;
+
+
+-- 3. İŞLEV: Sözleşme İmzalama + Kira Ödeme Planı + Komisyon Dağıtımı
+CREATE OR REPLACE FUNCTION fn_sozlesme_imzala(
+    p_ilan_id       INT,
+    p_musteri_id    INT,
+    p_depozito      NUMERIC DEFAULT NULL,
+    p_bitis_tarihi  DATE DEFAULT NULL,
+    p_tutar         NUMERIC DEFAULT NULL
+)
+RETURNS INT
+LANGUAGE plpgsql
+AS $$
+DECLARE
+    v_ilan_tipi      VARCHAR(10);
+    v_ilan_fiyat     NUMERIC(14,2);
+    v_ilan_durum     VARCHAR(10);
+    v_danisman_id    INT;
+    v_yetki_id       INT;
+    v_komisyon_orani NUMERIC(5,2);
+    v_prim_orani     NUMERIC(5,2);
+    v_sozlesme_tipi  VARCHAR(10);
+    v_sozlesme_tutar NUMERIC(14,2);
+    v_sozlesme_id    INT;
+    v_ay_sayisi      INT;
+    v_i              INT;
+    v_ofis_komisyon  NUMERIC(14,2);
+    v_danisman_payi  NUMERIC(14,2);
+BEGIN
+    SELECT i.ilan_tipi, i.fiyat, i.durum, i.danisman_id, i.yetki_id,
+           y.komisyon_orani, d.prim_orani
+    INTO v_ilan_tipi, v_ilan_fiyat, v_ilan_durum, v_danisman_id, v_yetki_id,
+         v_komisyon_orani, v_prim_orani
+    FROM ilan i
+    JOIN yetki_sozlesmesi y ON y.yetki_id = i.yetki_id
+    JOIN danisman d ON d.danisman_id = i.danisman_id
+    WHERE i.ilan_id = p_ilan_id;
+
+    IF NOT FOUND THEN
+        RAISE EXCEPTION &#x27;İlan (ID: %) bulunamadı.&#x27;, p_ilan_id;
+    END IF;
+
+    IF v_ilan_durum &lt;&gt; &#x27;Aktif&#x27; THEN
+        RAISE EXCEPTION &#x27;Yalnızca Aktif durumdaki ilanlar için sözleşme imzalanabilir (Mevcut durum: %).&#x27;, v_ilan_durum;
+    END IF;
+
+    v_sozlesme_tipi := CASE WHEN v_ilan_tipi = &#x27;Satilik&#x27; THEN &#x27;Satis&#x27; ELSE &#x27;Kira&#x27; END;
+    v_sozlesme_tutar := COALESCE(p_tutar, v_ilan_fiyat);
+
+    IF v_sozlesme_tipi = &#x27;Kira&#x27; THEN
+        IF p_bitis_tarihi IS NULL OR p_bitis_tarihi &lt;= CURRENT_DATE THEN
+            RAISE EXCEPTION &#x27;Kira sözleşmesinde bitiş tarihi bugünden ileri bir tarih olmalıdır.&#x27;;
+        END IF;
+
+        INSERT INTO sozlesme (ilan_id, musteri_id, danisman_id, sozlesme_tipi, tutar, depozito, imza_tarihi, bitis_tarihi, durum)
+        VALUES (p_ilan_id, p_musteri_id, v_danisman_id, &#x27;Kira&#x27;, v_sozlesme_tutar, COALESCE(p_depozito, v_sozlesme_tutar), CURRENT_DATE, p_bitis_tarihi, &#x27;Aktif&#x27;)
+        RETURNING sozlesme_id INTO v_sozlesme_id;
+
+        -- Aylık ödeme planı (İş Kuralı 24)
+        v_ay_sayisi := GREATEST(
+            1,
+            (DATE_PART(&#x27;year&#x27;, AGE(p_bitis_tarihi, CURRENT_DATE))::INT * 12) +
+            DATE_PART(&#x27;month&#x27;, AGE(p_bitis_tarihi, CURRENT_DATE))::INT +
+            CASE WHEN DATE_PART(&#x27;day&#x27;, AGE(p_bitis_tarihi, CURRENT_DATE)) &gt; 0 THEN 1 ELSE 0 END
+        );
+
+        FOR v_i IN 0 .. (v_ay_sayisi - 1) LOOP
+            INSERT INTO odeme (sozlesme_id, vade_tarihi, tutar, odendi_mi, gecikme_tutari)
+            VALUES (v_sozlesme_id, (CURRENT_DATE + (v_i || &#x27; months&#x27;)::INTERVAL)::DATE, v_sozlesme_tutar, FALSE, 0);
+        END LOOP;
+
+        -- Kira komisyonu: Ev sahibinden 1 aylık kira bedeli (İş Kuralı 27 ve 28)
+        v_ofis_komisyon := v_sozlesme_tutar;
+        v_danisman_payi := ROUND(v_ofis_komisyon * v_prim_orani / 100.0, 2);
+
+        INSERT INTO komisyon (sozlesme_id, danisman_id, taraf, tutar, danisman_payi, hesap_tarihi)
+        VALUES (v_sozlesme_id, v_danisman_id, &#x27;Ev_sahibi&#x27;, v_ofis_komisyon, v_danisman_payi, CURRENT_DATE);
+    ELSE
+        -- Satış sözleşmesi (depozito ve bitis_tarihi NULL)
+        INSERT INTO sozlesme (ilan_id, musteri_id, danisman_id, sozlesme_tipi, tutar, depozito, imza_tarihi, bitis_tarihi, durum)
+        VALUES (p_ilan_id, p_musteri_id, v_danisman_id, &#x27;Satis&#x27;, v_sozlesme_tutar, NULL, CURRENT_DATE, NULL, &#x27;Aktif&#x27;)
+        RETURNING sozlesme_id INTO v_sozlesme_id;
+
+        -- Satış komisyonu: hem Satıcıdan hem Alıcıdan (İş Kuralı 27 ve 28)
+        v_ofis_komisyon := ROUND(v_sozlesme_tutar * v_komisyon_orani / 100.0, 2);
+        v_danisman_payi := ROUND(v_ofis_komisyon * v_prim_orani / 100.0, 2);
+
+        INSERT INTO komisyon (sozlesme_id, danisman_id, taraf, tutar, danisman_payi, hesap_tarihi)
+        VALUES
+            (v_sozlesme_id, v_danisman_id, &#x27;Satici&#x27;, v_ofis_komisyon, v_danisman_payi, CURRENT_DATE),
+            (v_sozlesme_id, v_danisman_id, &#x27;Alici&#x27;,  v_ofis_komisyon, v_danisman_payi, CURRENT_DATE);
+    END IF;
+
+    RETURN v_sozlesme_id;
+END;
+$$;
+
+
+-- 4. İŞLEV: Çok Kriterli Gayrimenkul ve İlan Arama
+CREATE OR REPLACE FUNCTION fn_gayrimenkul_ara(
+    p_sehir_id   INT DEFAULT NULL,
+    p_ilce_id    INT DEFAULT NULL,
+    p_tur        VARCHAR DEFAULT NULL,
+    p_ilan_tipi  VARCHAR DEFAULT NULL,
+    p_min_m2     NUMERIC DEFAULT NULL,
+    p_max_m2     NUMERIC DEFAULT NULL,
+    p_max_fiyat  NUMERIC DEFAULT NULL,
+    p_arama      TEXT DEFAULT NULL
+)
+RETURNS TABLE (
+    gayrimenkul_id  INT,
+    tur             VARCHAR,
+    sehir_adi       VARCHAR,
+    ilce_adi        VARCHAR,
+    mahalle         VARCHAR,
+    adres           VARCHAR,
+    metrekare       NUMERIC,
+    bina_yasi       INT,
+    kayit_tarihi    DATE,
+    sahipler        TEXT,
+    aktif_ilan_id   INT,
+    ilan_tipi       VARCHAR,
+    fiyat           NUMERIC,
+    alt_tur_ozeti   TEXT
+)
+LANGUAGE plpgsql
+AS $$
+BEGIN
+    RETURN QUERY
+    SELECT
+        g.gayrimenkul_id,
+        g.tur,
+        s.sehir_adi,
+        il.ilce_adi,
+        g.mahalle,
+        g.adres,
+        g.metrekare,
+        g.bina_yasi,
+        g.kayit_tarihi,
+        COALESCE(
+            (SELECT STRING_AGG(ms.ad || &#x27; &#x27; || ms.soyad || &#x27; (%&#x27; || gs.hisse_orani::TEXT || &#x27;)&#x27;, &#x27;, &#x27;)
+             FROM gayrimenkul_sahiplik gs
+             JOIN mulk_sahibi ms ON ms.sahip_id = gs.sahip_id
+             WHERE gs.gayrimenkul_id = g.gayrimenkul_id),
+            &#x27;Tanımsız&#x27;
+        ) AS sahipler,
+        i.ilan_id AS aktif_ilan_id,
+        i.ilan_tipi,
+        i.fiyat,
+        CASE
+            WHEN g.tur = &#x27;Daire&#x27; THEN
+                &#x27;Kat &#x27; || d.kat_no || &#x27;, &#x27; || d.oda_sayisi ||
+                CASE WHEN d.asansor_var_mi THEN &#x27;, Asansörlü&#x27; ELSE &#x27;&#x27; END ||
+                CASE WHEN d.esyali_mi THEN &#x27;, Eşyalı&#x27; ELSE &#x27;&#x27; END
+            WHEN g.tur = &#x27;Villa&#x27; THEN
+                v.kat_sayisi || &#x27; Kat, &#x27; || v.oda_sayisi || &#x27;, Bahçe &#x27; || v.bahce_m2 || &#x27; m²&#x27; ||
+                CASE WHEN v.havuz_var_mi THEN &#x27;, Havuzlu&#x27; ELSE &#x27;&#x27; END
+            WHEN g.tur = &#x27;Arsa&#x27; THEN
+                a.imar_durumu || &#x27; (Ada &#x27; || a.ada_no || &#x27; / Parsel &#x27; || a.parsel_no || &#x27;)&#x27;
+            WHEN g.tur = &#x27;Isyeri&#x27; THEN
+                iy.isyeri_tipi ||
+                CASE WHEN iy.vitrin_var_mi THEN &#x27;, Vitrinli&#x27; ELSE &#x27;&#x27; END ||
+                CASE WHEN iy.depo_var_mi THEN &#x27;, Depolu&#x27; ELSE &#x27;&#x27; END
+            ELSE &#x27;&#x27;
+        END AS alt_tur_ozeti
+    FROM gayrimenkul g
+    JOIN ilce il ON il.ilce_id = g.ilce_id
+    JOIN sehir s ON s.sehir_id = il.sehir_id
+    LEFT JOIN daire d   ON d.gayrimenkul_id = g.gayrimenkul_id
+    LEFT JOIN villa v   ON v.gayrimenkul_id = g.gayrimenkul_id
+    LEFT JOIN arsa a    ON a.gayrimenkul_id = g.gayrimenkul_id
+    LEFT JOIN isyeri iy ON iy.gayrimenkul_id = g.gayrimenkul_id
+    LEFT JOIN ilan i    ON i.gayrimenkul_id = g.gayrimenkul_id AND i.durum = &#x27;Aktif&#x27;
+    WHERE (p_sehir_id IS NULL OR s.sehir_id = p_sehir_id)
+      AND (p_ilce_id IS NULL OR il.ilce_id = p_ilce_id)
+      AND (p_tur IS NULL OR p_tur = &#x27;&#x27; OR g.tur = p_tur)
+      AND (p_ilan_tipi IS NULL OR p_ilan_tipi = &#x27;&#x27; OR i.ilan_tipi = p_ilan_tipi)
+      AND (p_min_m2 IS NULL OR g.metrekare &gt;= p_min_m2)
+      AND (p_max_m2 IS NULL OR g.metrekare &lt;= p_max_m2)
+      AND (p_max_fiyat IS NULL OR i.fiyat &lt;= p_max_fiyat)
+      AND (
+            p_arama IS NULL OR TRIM(p_arama) = &#x27;&#x27; OR
+            g.adres ILIKE &#x27;%&#x27; || TRIM(p_arama) || &#x27;%&#x27; OR
+            COALESCE(g.mahalle, &#x27;&#x27;) ILIKE &#x27;%&#x27; || TRIM(p_arama) || &#x27;%&#x27; OR
+            il.ilce_adi ILIKE &#x27;%&#x27; || TRIM(p_arama) || &#x27;%&#x27; OR
+            s.sehir_adi ILIKE &#x27;%&#x27; || TRIM(p_arama) || &#x27;%&#x27;
+          )
+    ORDER BY g.gayrimenkul_id DESC;
+END;
+$$;
+
+
+-- 5. İŞLEV (Ek): Ödeme Tahsilatı ve Gecikme Tutarı Hesaplama
+CREATE OR REPLACE FUNCTION fn_odeme_tahsil_et(
+    p_odeme_id      INT,
+    p_yontem        VARCHAR,
+    p_odeme_tarihi  DATE DEFAULT CURRENT_DATE
+)
+RETURNS NUMERIC
+LANGUAGE plpgsql
+AS $$
+DECLARE
+    v_vade_tarihi DATE;
+    v_tutar       NUMERIC(14,2);
+    v_odendi_mi   BOOLEAN;
+    v_gecikme_gun INT;
+    v_gecikme     NUMERIC(14,2);
+BEGIN
+    SELECT vade_tarihi, tutar, odendi_mi
+    INTO v_vade_tarihi, v_tutar, v_odendi_mi
+    FROM odeme
+    WHERE odeme_id = p_odeme_id;
+
+    IF NOT FOUND THEN
+        RAISE EXCEPTION &#x27;Ödeme kaydı (ID: %) bulunamadı.&#x27;, p_odeme_id;
+    END IF;
+
+    IF v_odendi_mi THEN
+        RAISE EXCEPTION &#x27;Bu ödeme kaydı zaten tahsil edilmiş.&#x27;;
+    END IF;
+
+    v_gecikme_gun := GREATEST(0, p_odeme_tarihi - v_vade_tarihi);
+    -- Günlük %0.2 gecikme zammı (İş Kuralı 25)
+    v_gecikme := ROUND(v_tutar * 0.002 * v_gecikme_gun, 2);
+
+    UPDATE odeme
+    SET odendi_mi = TRUE,
+        odeme_tarihi = p_odeme_tarihi,
+        odeme_yontemi = p_yontem,
+        gecikme_tutari = v_gecikme
+    WHERE odeme_id = p_odeme_id;
+
+    RETURN v_gecikme;
+END;
+$$;
+</div>
+
+<h2>3. Tetikleyiciler (03_triggers.sql)</h2>
+<div class="code-block">-- ============================================================================
+-- EMLAK VE GAYRİMENKUL YÖNETİM SİSTEMİ (EGYS)
+-- 03_triggers.sql : Tetikleyiciler (Triggers)
+-- ============================================================================
+
+-- 1. TETİKLEYİCİ: İlan Fiyat Değişikliği Geçmişi (İş Kuralı 16)
+CREATE OR REPLACE FUNCTION fn_trg_ilan_fiyat_gecmisi()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+AS $$
+DECLARE
+    v_kullanici_id INT;
+BEGIN
+    IF OLD.fiyat IS DISTINCT FROM NEW.fiyat THEN
+        v_kullanici_id := NULLIF(current_setting(&#x27;egys.kullanici_id&#x27;, true), &#x27;&#x27;)::INT;
+        INSERT INTO ilan_fiyat_gecmisi (ilan_id, eski_fiyat, yeni_fiyat, degisim_tarihi, degistiren_id)
+        VALUES (NEW.ilan_id, OLD.fiyat, NEW.fiyat, CURRENT_TIMESTAMP, v_kullanici_id);
+    END IF;
+    RETURN NEW;
+END;
+$$;
+
+CREATE TRIGGER trg_ilan_fiyat_gecmisi
+AFTER UPDATE OF fiyat ON ilan
+FOR EACH ROW
+EXECUTE FUNCTION fn_trg_ilan_fiyat_gecmisi();
+
+
+-- 2. TETİKLEYİCİ: Sözleşme İmzalandığında İlanı Otomatik Kapatma (İş Kuralı 22)
+CREATE OR REPLACE FUNCTION fn_trg_sozlesme_ilan_kapat()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+AS $$
+BEGIN
+    UPDATE ilan
+    SET durum = &#x27;Kapandi&#x27;
+    WHERE ilan_id = NEW.ilan_id;
+    RETURN NEW;
+END;
+$$;
+
+CREATE TRIGGER trg_sozlesme_ilan_kapat
+AFTER INSERT ON sozlesme
+FOR EACH ROW
+EXECUTE FUNCTION fn_trg_sozlesme_ilan_kapat();
+
+
+-- 3. TETİKLEYİCİ: Danışman Randevu Saat Çakışması Kontrolü (İş Kuralı 18 - 1 saatlik aralık)
+CREATE OR REPLACE FUNCTION fn_trg_randevu_cakisma_kontrol()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+AS $$
+BEGIN
+    IF NEW.durum &lt;&gt; &#x27;Iptal&#x27; THEN
+        IF EXISTS (
+            SELECT 1
+            FROM randevu r
+            WHERE r.danisman_id = NEW.danisman_id
+              AND r.randevu_id &lt;&gt; COALESCE(NEW.randevu_id, -1)
+              AND r.durum &lt;&gt; &#x27;Iptal&#x27;
+              AND r.randevu_zamani &lt; (NEW.randevu_zamani + INTERVAL &#x27;1 hour&#x27;)
+              AND (r.randevu_zamani + INTERVAL &#x27;1 hour&#x27;) &gt; NEW.randevu_zamani
+        ) THEN
+            RAISE EXCEPTION &#x27;Danışmanın (ID: %) seçilen tarih ve saat aralığında (1 saat) çakışan başka bir randevusu bulunmaktadır.&#x27;, NEW.danisman_id;
+        END IF;
+    END IF;
+    RETURN NEW;
+END;
+$$;
+
+CREATE TRIGGER trg_randevu_cakisma_kontrol
+BEFORE INSERT OR UPDATE ON randevu
+FOR EACH ROW
+EXECUTE FUNCTION fn_trg_randevu_cakisma_kontrol();
+
+
+-- 4. TETİKLEYİCİ: Kalıtım (Ayrık Genelleme) Üst Tür - Alt Tür Tutarlılık Denetimi
+CREATE OR REPLACE FUNCTION fn_trg_alt_tur_dogrula()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+AS $$
+DECLARE
+    v_beklenen_tur VARCHAR(10);
+    v_gercek_tur   VARCHAR(10);
+BEGIN
+    v_beklenen_tur := TG_ARGV[0];
+
+    SELECT tur INTO v_gercek_tur
+    FROM gayrimenkul
+    WHERE gayrimenkul_id = NEW.gayrimenkul_id;
+
+    IF NOT FOUND THEN
+        RAISE EXCEPTION &#x27;Gayrimenkul (ID: %) bulunamadı.&#x27;, NEW.gayrimenkul_id;
+    END IF;
+
+    IF v_gercek_tur &lt;&gt; v_beklenen_tur THEN
+        RAISE EXCEPTION &#x27;Kalıtım ihlali: Gayrimenkul türü &quot;%&quot; iken &quot;%&quot; alt tablosuna kayıt eklenemez.&#x27;, v_gercek_tur, v_beklenen_tur;
+    END IF;
+
+    -- Ayrıklık (disjoint) kontrolü: başka alt türde kayıt olmamalı
+    IF v_beklenen_tur &lt;&gt; &#x27;Daire&#x27; AND EXISTS (SELECT 1 FROM daire WHERE gayrimenkul_id = NEW.gayrimenkul_id) THEN
+        RAISE EXCEPTION &#x27;Ayrık kalıtım ihlali: Gayrimenkul zaten Daire tablosunda kayıtlı.&#x27;;
+    END IF;
+    IF v_beklenen_tur &lt;&gt; &#x27;Villa&#x27; AND EXISTS (SELECT 1 FROM villa WHERE gayrimenkul_id = NEW.gayrimenkul_id) THEN
+        RAISE EXCEPTION &#x27;Ayrık kalıtım ihlali: Gayrimenkul zaten Villa tablosunda kayıtlı.&#x27;;
+    END IF;
+    IF v_beklenen_tur &lt;&gt; &#x27;Arsa&#x27; AND EXISTS (SELECT 1 FROM arsa WHERE gayrimenkul_id = NEW.gayrimenkul_id) THEN
+        RAISE EXCEPTION &#x27;Ayrık kalıtım ihlali: Gayrimenkul zaten Arsa tablosunda kayıtlı.&#x27;;
+    END IF;
+    IF v_beklenen_tur &lt;&gt; &#x27;Isyeri&#x27; AND EXISTS (SELECT 1 FROM isyeri WHERE gayrimenkul_id = NEW.gayrimenkul_id) THEN
+        RAISE EXCEPTION &#x27;Ayrık kalıtım ihlali: Gayrimenkul zaten İş Yeri tablosunda kayıtlı.&#x27;;
+    END IF;
+
+    RETURN NEW;
+END;
+$$;
+
+CREATE TRIGGER trg_daire_tur_kontrol
+BEFORE INSERT OR UPDATE ON daire
+FOR EACH ROW EXECUTE FUNCTION fn_trg_alt_tur_dogrula(&#x27;Daire&#x27;);
+
+CREATE TRIGGER trg_villa_tur_kontrol
+BEFORE INSERT OR UPDATE ON villa
+FOR EACH ROW EXECUTE FUNCTION fn_trg_alt_tur_dogrula(&#x27;Villa&#x27;);
+
+CREATE TRIGGER trg_arsa_tur_kontrol
+BEFORE INSERT OR UPDATE ON arsa
+FOR EACH ROW EXECUTE FUNCTION fn_trg_alt_tur_dogrula(&#x27;Arsa&#x27;);
+
+CREATE TRIGGER trg_isyeri_tur_kontrol
+BEFORE INSERT OR UPDATE ON isyeri
+FOR EACH ROW EXECUTE FUNCTION fn_trg_alt_tur_dogrula(&#x27;Isyeri&#x27;);
+
+
+-- 5. TETİKLEYİCİ (Ek): İlan Açılırken Yetki Sözleşmesi Geçerlilik Kontrolü (İş Kuralı 10)
+CREATE OR REPLACE FUNCTION fn_trg_ilan_yetki_dogrula()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+AS $$
+DECLARE
+    v_yetki RECORD;
+BEGIN
+    SELECT gayrimenkul_id, durum, baslangic_tarihi, bitis_tarihi
+    INTO v_yetki
+    FROM yetki_sozlesmesi
+    WHERE yetki_id = NEW.yetki_id;
+
+    IF NOT FOUND THEN
+        RAISE EXCEPTION &#x27;Yetki sözleşmesi (ID: %) bulunamadı.&#x27;, NEW.yetki_id;
+    END IF;
+
+    IF v_yetki.gayrimenkul_id &lt;&gt; NEW.gayrimenkul_id THEN
+        RAISE EXCEPTION &#x27;Yetki sözleşmesi (ID: %) seçilen gayrimenkule (ID: %) ait değil.&#x27;, NEW.yetki_id, NEW.gayrimenkul_id;
+    END IF;
+
+    IF v_yetki.durum &lt;&gt; &#x27;Aktif&#x27; OR NEW.ilan_tarihi &lt; v_yetki.baslangic_tarihi OR NEW.ilan_tarihi &gt; v_yetki.bitis_tarihi THEN
+        RAISE EXCEPTION &#x27;Yetki sözleşmesi aktif değil veya tarih aralığı geçersiz.&#x27;;
+    END IF;
+
+    RETURN NEW;
+END;
+$$;
+
+CREATE TRIGGER trg_ilan_yetki_dogrula
+BEFORE INSERT ON ilan
+FOR EACH ROW
+EXECUTE FUNCTION fn_trg_ilan_yetki_dogrula();
+
+
+-- 6. TETİKLEYİCİ (Ek): Mali Kayıt Bütünlüğü - Sözleşmenin Fiziksel Silinmesini Engelleme (İş Kuralı 23 ve 26)
+CREATE OR REPLACE FUNCTION fn_trg_sozlesme_silme_engelle()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+AS $$
+BEGIN
+    RAISE EXCEPTION &#x27;Mali kayıt bütünlüğü (İş Kuralı 23/26): Sözleşmeler fiziksel olarak silinemez. Durumu &quot;Iptal&quot; olarak güncelleyiniz.&#x27;;
+END;
+$$;
+
+CREATE TRIGGER trg_sozlesme_silme_engelle
+BEFORE DELETE ON sozlesme
+FOR EACH ROW
+EXECUTE FUNCTION fn_trg_sozlesme_silme_engelle();
+</div>
+
+<h2>4. Örnek Başlangıç Verileri (04_seed_data.sql)</h2>
+<div class="code-block">-- ============================================================================
+-- EMLAK VE GAYRİMENKUL YÖNETİM SİSTEMİ (EGYS)
+-- 04_seed_data.sql : Örnek Başlangıç Verileri (Tüm 22 Tabloyu Kapsar)
+-- ============================================================================
+
+-- 1. ŞEHİRLER
+INSERT INTO sehir (sehir_adi) VALUES
+(&#x27;Sakarya&#x27;),
+(&#x27;İstanbul&#x27;),
+(&#x27;Ankara&#x27;);
+
+-- 2. İLÇELER
+INSERT INTO ilce (ilce_adi, sehir_id) VALUES
+(&#x27;Serdivan&#x27;,  (SELECT sehir_id FROM sehir WHERE sehir_adi = &#x27;Sakarya&#x27;)),
+(&#x27;Adapazarı&#x27;, (SELECT sehir_id FROM sehir WHERE sehir_adi = &#x27;Sakarya&#x27;)),
+(&#x27;Sapanca&#x27;,   (SELECT sehir_id FROM sehir WHERE sehir_adi = &#x27;Sakarya&#x27;)),
+(&#x27;Kadıköy&#x27;,   (SELECT sehir_id FROM sehir WHERE sehir_adi = &#x27;İstanbul&#x27;)),
+(&#x27;Beşiktaş&#x27;,  (SELECT sehir_id FROM sehir WHERE sehir_adi = &#x27;İstanbul&#x27;)),
+(&#x27;Çankaya&#x27;,   (SELECT sehir_id FROM sehir WHERE sehir_adi = &#x27;Ankara&#x27;));
+
+-- 3. MÜLK SAHİPLERİ
+INSERT INTO mulk_sahibi (ad, soyad, tc_no, telefon, email) VALUES
+(&#x27;Ahmet&#x27;,   &#x27;Yılmaz&#x27;,  &#x27;11111111110&#x27;, &#x27;05321112233&#x27;, &#x27;ahmet.yilmaz@example.com&#x27;),
+(&#x27;Fatma&#x27;,   &#x27;Kaya&#x27;,    &#x27;22222222220&#x27;, &#x27;05332223344&#x27;, &#x27;fatma.kaya@example.com&#x27;),
+(&#x27;Mehmet&#x27;,  &#x27;Demir&#x27;,   &#x27;33333333330&#x27;, &#x27;05343334455&#x27;, &#x27;mehmet.demir@example.com&#x27;),
+(&#x27;Zeynep&#x27;,  &#x27;Şahin&#x27;,   &#x27;44444444440&#x27;, &#x27;05354445566&#x27;, &#x27;zeynep.sahin@example.com&#x27;),
+(&#x27;Mustafa&#x27;, &#x27;Çelik&#x27;,   &#x27;55555555550&#x27;, &#x27;05365556677&#x27;, &#x27;mustafa.celik@example.com&#x27;);
+
+-- 4. ÖZELLİKLER
+INSERT INTO ozellik (ozellik_adi) VALUES
+(&#x27;Klima&#x27;),
+(&#x27;Balkon&#x27;),
+(&#x27;Güvenlik&#x27;),
+(&#x27;Otopark&#x27;),
+(&#x27;Doğalgaz&#x27;),
+(&#x27;Akıllı Ev&#x27;),
+(&#x27;Deniz / Göl Manzarası&#x27;),
+(&#x27;Fiber İnternet&#x27;);
+
+-- 5. DANIŞMANLAR
+INSERT INTO danisman (ad, soyad, telefon, email, prim_orani, ise_giris_tarihi) VALUES
+(&#x27;Elif&#x27;,   &#x27;Arslan&#x27;, &#x27;05411112233&#x27;, &#x27;elif.arslan@egys.com&#x27;,   35.00, &#x27;2024-03-15&#x27;),
+(&#x27;Kerem&#x27;,  &#x27;Öztürk&#x27;, &#x27;05422223344&#x27;, &#x27;kerem.ozturk@egys.com&#x27;,  30.00, &#x27;2024-09-01&#x27;),
+(&#x27;Selin&#x27;,  &#x27;Aydın&#x27;,  &#x27;05433334455&#x27;, &#x27;selin.aydin@egys.com&#x27;,   40.00, &#x27;2023-11-10&#x27;);
+
+-- 6. KULLANICILAR (Şifreler tüm demo hesaplar için &#x27;123456&#x27; -&gt; SHA-256)
+INSERT INTO kullanici (kullanici_adi, sifre_hash, rol, danisman_id, aktif_mi) VALUES
+(&#x27;admin&#x27;,  &#x27;8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92&#x27;, &#x27;Yonetici&#x27;, NULL, TRUE),
+(&#x27;elif&#x27;,   &#x27;8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92&#x27;, &#x27;Danisman&#x27;, 1,    TRUE),
+(&#x27;kerem&#x27;,  &#x27;8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92&#x27;, &#x27;Danisman&#x27;, 2,    TRUE),
+(&#x27;selin&#x27;,  &#x27;8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92&#x27;, &#x27;Danisman&#x27;, 3,    TRUE);
+
+-- 7. MÜŞTERİLER
+INSERT INTO musteri (ad, soyad, telefon, email, musteri_tipi) VALUES
+(&#x27;Burak&#x27;,  &#x27;Yıldız&#x27;,  &#x27;05511112233&#x27;, &#x27;burak.yildiz@example.com&#x27;,  &#x27;Alici&#x27;),
+(&#x27;Ayşe&#x27;,   &#x27;Koç&#x27;,     &#x27;05522223344&#x27;, &#x27;ayse.koc@example.com&#x27;,      &#x27;Kiraci&#x27;),
+(&#x27;Emre&#x27;,   &#x27;Aksoy&#x27;,   &#x27;05533334455&#x27;, &#x27;emre.aksoy@example.com&#x27;,    &#x27;Her_ikisi&#x27;),
+(&#x27;Deniz&#x27;,  &#x27;Polat&#x27;,   &#x27;05544445566&#x27;, &#x27;deniz.polat@example.com&#x27;,   &#x27;Alici&#x27;),
+(&#x27;Ceren&#x27;,  &#x27;Güneş&#x27;,   &#x27;05555556677&#x27;, &#x27;ceren.gunes@example.com&#x27;,   &#x27;Kiraci&#x27;);
+
+-- 8. GAYRİMENKULLER + ALT TÜRLER + SAHİPLİK (fn_gayrimenkul_ekle ile)
+-- Gayrimenkul 1: Daire (Serdivan) - Hisseli mülkiyet (%60 Ahmet + %40 Fatma)
+SELECT fn_gayrimenkul_ekle(
+    &#x27;Üniversite Cad. No: 42 Daire: 8&#x27;, &#x27;Kemalpaşa Mah.&#x27;, 135.00, 4, &#x27;Daire&#x27;,
+    (SELECT ilce_id FROM ilce WHERE ilce_adi = &#x27;Serdivan&#x27;),
+    1, 60.00,
+    p_kat_no := 3, p_oda_sayisi := &#x27;3+1&#x27;, p_asansor_var_mi := TRUE, p_esyali_mi := FALSE
+);
+INSERT INTO gayrimenkul_sahiplik (gayrimenkul_id, sahip_id, hisse_orani) VALUES (1, 2, 40.00);
+
+-- Gayrimenkul 2: Villa (Sapanca)
+SELECT fn_gayrimenkul_ekle(
+    &#x27;Göl Kenarı Sok. No: 15&#x27;, &#x27;Kırkpınar Mah.&#x27;, 280.00, 2, &#x27;Villa&#x27;,
+    (SELECT ilce_id FROM ilce WHERE ilce_adi = &#x27;Sapanca&#x27;),
+    3, 100.00,
+    p_oda_sayisi := &#x27;5+1&#x27;, p_bahce_m2 := 450.00, p_havuz_var_mi := TRUE, p_kat_sayisi := 2
+);
+
+-- Gayrimenkul 3: İş Yeri (Adapazarı)
+SELECT fn_gayrimenkul_ekle(
+    &#x27;Çark Cad. No: 118/A&#x27;, &#x27;İstiklal Mah.&#x27;, 190.00, 8, &#x27;Isyeri&#x27;,
+    (SELECT ilce_id FROM ilce WHERE ilce_adi = &#x27;Adapazarı&#x27;),
+    4, 100.00,
+    p_isyeri_tipi := &#x27;Mağaza / Dükkan&#x27;, p_vitrin_var_mi := TRUE, p_depo_var_mi := TRUE
+);
+
+-- Gayrimenkul 4: Arsa (Sapanca) - Henüz ilanı açılmamış örnek
+SELECT fn_gayrimenkul_ekle(
+    &#x27;Yayla Yolu Mevkii 142 Ada 7 Parsel&#x27;, &#x27;Yanık Mah.&#x27;, 850.00, 0, &#x27;Arsa&#x27;,
+    (SELECT ilce_id FROM ilce WHERE ilce_adi = &#x27;Sapanca&#x27;),
+    5, 100.00,
+    p_imar_durumu := &#x27;Konut İmarlı (%25)&#x27;, p_ada_no := &#x27;142&#x27;, p_parsel_no := &#x27;7&#x27;
+);
+
+-- Gayrimenkul 5: Daire (Kadıköy) - Satışı tamamlanacak örnek
+SELECT fn_gayrimenkul_ekle(
+    &#x27;Bağdat Cad. No: 210 Daire: 12&#x27;, &#x27;Suadiye Mah.&#x27;, 155.00, 6, &#x27;Daire&#x27;,
+    (SELECT ilce_id FROM ilce WHERE ilce_adi = &#x27;Kadıköy&#x27;),
+    2, 100.00,
+    p_kat_no := 5, p_oda_sayisi := &#x27;4+1&#x27;, p_asansor_var_mi := TRUE, p_esyali_mi := TRUE
+);
+
+-- Gayrimenkul 6: Daire (Beşiktaş) - Kiralama sözleşmesi yapılacak örnek
+SELECT fn_gayrimenkul_ekle(
+    &#x27;Barbaros Bulvarı No: 74 Daire: 4&#x27;, &#x27;Yıldız Mah.&#x27;, 105.00, 10, &#x27;Daire&#x27;,
+    (SELECT ilce_id FROM ilce WHERE ilce_adi = &#x27;Beşiktaş&#x27;),
+    1, 100.00,
+    p_kat_no := 2, p_oda_sayisi := &#x27;2+1&#x27;, p_asansor_var_mi := TRUE, p_esyali_mi := TRUE
+);
+
+-- 9. GAYRİMENKUL ÖZELLİKLERİ
+INSERT INTO gayrimenkul_ozellik (gayrimenkul_id, ozellik_id) VALUES
+(1, 1), (1, 2), (1, 4), (1, 5), (1, 8),
+(2, 1), (2, 3), (2, 4), (2, 6), (2, 7),
+(3, 1), (3, 3), (3, 8),
+(5, 1), (5, 2), (5, 3), (5, 4), (5, 5),
+(6, 1), (6, 5), (6, 8);
+
+-- 10. FOTOĞRAFLAR
+INSERT INTO fotograf (gayrimenkul_id, dosya_yolu) VALUES
+(1, &#x27;/img/properties/daire_serdivan_salon.jpg&#x27;),
+(1, &#x27;/img/properties/daire_serdivan_mutfak.jpg&#x27;),
+(2, &#x27;/img/properties/villa_sapanca_dis.jpg&#x27;),
+(2, &#x27;/img/properties/villa_sapanca_havuz.jpg&#x27;),
+(3, &#x27;/img/properties/isyeri_adapazari_vitrin.jpg&#x27;),
+(4, &#x27;/img/properties/arsa_sapanca_parsel.jpg&#x27;),
+(5, &#x27;/img/properties/daire_kadikoy_salon.jpg&#x27;),
+(6, &#x27;/img/properties/daire_besiktas_oda.jpg&#x27;);
+
+-- 11. YETKİ SÖZLEŞMELERİ
+INSERT INTO yetki_sozlesmesi (gayrimenkul_id, sahip_id, baslangic_tarihi, bitis_tarihi, komisyon_orani, munhasir_mi, durum) VALUES
+(1, 1, CURRENT_DATE - INTERVAL &#x27;20 days&#x27;, CURRENT_DATE + INTERVAL &#x27;160 days&#x27;, 2.00, TRUE,  &#x27;Aktif&#x27;),
+(2, 3, CURRENT_DATE - INTERVAL &#x27;15 days&#x27;, CURRENT_DATE + INTERVAL &#x27;165 days&#x27;, 2.50, TRUE,  &#x27;Aktif&#x27;),
+(3, 4, CURRENT_DATE - INTERVAL &#x27;10 days&#x27;, CURRENT_DATE + INTERVAL &#x27;170 days&#x27;, 2.00, FALSE, &#x27;Aktif&#x27;),
+(4, 5, CURRENT_DATE - INTERVAL &#x27;5 days&#x27;,  CURRENT_DATE + INTERVAL &#x27;175 days&#x27;, 3.00, TRUE,  &#x27;Aktif&#x27;),
+(5, 2, CURRENT_DATE - INTERVAL &#x27;40 days&#x27;, CURRENT_DATE + INTERVAL &#x27;140 days&#x27;, 2.00, TRUE,  &#x27;Aktif&#x27;),
+(6, 1, CURRENT_DATE - INTERVAL &#x27;35 days&#x27;, CURRENT_DATE + INTERVAL &#x27;145 days&#x27;, 2.00, FALSE, &#x27;Aktif&#x27;);
+
+-- 12. İLANLAR (fn_ilan_yayinla ile)
+SELECT fn_ilan_yayinla(1, 1, &#x27;Satilik&#x27;, 4750000.00); -- İlan 1
+SELECT fn_ilan_yayinla(2, 2, &#x27;Kiralik&#x27;, 65000.00);   -- İlan 2
+SELECT fn_ilan_yayinla(3, 3, &#x27;Satilik&#x27;, 9200000.00); -- İlan 3
+SELECT fn_ilan_yayinla(5, 1, &#x27;Satilik&#x27;, 14500000.00);-- İlan 4 (sözleşmeye dönüşecek)
+SELECT fn_ilan_yayinla(6, 2, &#x27;Kiralik&#x27;, 42000.00);   -- İlan 5 (sözleşmeye dönüşecek)
+
+-- Tetikleyiciyi (trg_ilan_fiyat_gecmisi) çalıştırmak için örnek fiyat güncellemesi
+SELECT set_config(&#x27;egys.kullanici_id&#x27;, &#x27;1&#x27;, FALSE);
+UPDATE ilan SET fiyat = 4600000.00 WHERE ilan_id = 1;
+UPDATE ilan SET fiyat = 62000.00   WHERE ilan_id = 2;
+SELECT set_config(&#x27;egys.kullanici_id&#x27;, &#x27;&#x27;, FALSE);
+
+-- 13. RANDEVULAR
+INSERT INTO randevu (ilan_id, musteri_id, danisman_id, randevu_zamani, durum) VALUES
+(1, 1, 1, (CURRENT_DATE + INTERVAL &#x27;2 days&#x27; + TIME &#x27;11:00&#x27;)::TIMESTAMP, &#x27;Planlandi&#x27;),
+(1, 3, 1, (CURRENT_DATE + INTERVAL &#x27;2 days&#x27; + TIME &#x27;14:00&#x27;)::TIMESTAMP, &#x27;Planlandi&#x27;),
+(2, 2, 2, (CURRENT_DATE - INTERVAL &#x27;2 days&#x27; + TIME &#x27;15:00&#x27;)::TIMESTAMP, &#x27;Tamamlandi&#x27;),
+(3, 4, 3, (CURRENT_DATE + INTERVAL &#x27;3 days&#x27; + TIME &#x27;10:30&#x27;)::TIMESTAMP, &#x27;Planlandi&#x27;),
+(2, 5, 2, (CURRENT_DATE + INTERVAL &#x27;4 days&#x27; + TIME &#x27;16:00&#x27;)::TIMESTAMP, &#x27;Iptal&#x27;);
+
+-- 14. SÖZLEŞMELER, ÖDEMELER VE KOMİSYONLAR (fn_sozlesme_imzala ile)
+-- Satış Sözleşmesi (İlan 4 -&gt; Kapandi olur, 2 komisyon kaydı oluşur)
+SELECT fn_sozlesme_imzala(4, 1, NULL, NULL, 14250000.00);
+
+-- Kira Sözleşmesi (İlan 5 -&gt; Kapandi olur, aylık ödeme planı ve Ev_sahibi komisyonu oluşur)
+SELECT fn_sozlesme_imzala(5, 2, 84000.00, (CURRENT_DATE + INTERVAL &#x27;6 months&#x27;)::DATE, 42000.00);
+
+-- İlk kira taksitini tahsil et (fn_odeme_tahsil_et ile)
+SELECT fn_odeme_tahsil_et(
+    (SELECT MIN(odeme_id) FROM odeme WHERE sozlesme_id = 2),
+    &#x27;Havale&#x27;,
+    CURRENT_DATE
+);
+</div>
+
+<!-- d) SAKLI YORDAM (4+ ADET) VE TETİKLEYİCİ (4+ ADET) İŞLEVSEL AÇIKLAMALARI -->
+<h1 class="page-break">d) Saklı Yordam / İşlevler ve Tetikleyiciler</h1>
+<div class="note-box">
+  Proje isterleri doğrultusunda aşağıda tanımlanan tüm işlevler ve tetikleyiciler <code>.sql</code> kodlarından
+  bağımsız olarak işlevsel görevleriyle açıklanmıştır. Tanımlanan uygulama işlevlerinin tamamı Java 17 JDBC
+  uygulaması tarafından doğrudan çağrılmaktadır.
+</div>
+
+<h2>1. İşlevler / Saklı Yordamlar (Tetikleyiciler Hariç)</h2>
+<ul>
+  <li>
+    <strong>1) <code>fn_gayrimenkul_ekle</code> (Kalıtımlı Gayrimenkul ve Sahiplik Kaydı):</strong>
+    Üst tablo olan <code>gayrimenkul</code> tablosuna ana kaydı ekler, seçilen türe (<em>Daire</em>, <em>Villa</em>, <em>Arsa</em> veya <em>İş Yeri</em>) göre
+    ilgili alt tablonun kendine özgü niteliklerini aynı işlem içinde kaydeder ve mülk sahibini hisse oranıyla
+    <code>gayrimenkul_sahiplik</code> tablosuna işler. Uygulamadaki <em>Yeni Gayrimenkul Ekle</em> modülü bu işlevi kullanır.
+  </li>
+  <li>
+    <strong>2) <code>fn_ilan_yayinla</code> (Yetki Doğrulamalı İlan Yayınlama):</strong>
+    Seçilen gayrimenkul için geçerli tarih aralığında ve <em>Aktif</em> durumda bir yetki sözleşmesi bulunup bulunmadığını,
+    ayrıca gayrimenkule ait başka bir aktif ilan olup olmadığını denetler; koşullar sağlanıyorsa yeni ilanı oluşturur
+    ve ilan numarasını döndürür. Uygulamadaki <em>İlan Yayınla</em> modülü bu işlevi çağırır.
+  </li>
+  <li>
+    <strong>3) <code>fn_sozlesme_imzala</code> (Sözleşme, Kira Ödeme Planı ve Komisyon Oluşturma):</strong>
+    Aktif bir ilan için <em>Satış</em> veya <em>Kira</em> sözleşmesini oluşturur. Kira sözleşmelerinde sözleşme süresi boyunca
+    her ay için <code>odeme</code> tablosunda aylık taksit planı üretir ve ev sahibinden 1 aylık kira tutarında tek
+    <code>komisyon</code> kaydı oluşturur. Satış sözleşmelerinde ise yetki oranına göre hem alıcı hem satıcı için iki ayrı
+    komisyon kaydı açar ve danışmanın prim oranına göre <code>danisman_payi</code> tutarını hesaplar. Uygulamadaki
+    <em>Sözleşme İmzala</em> modülü tarafından kullanılır.
+  </li>
+  <li>
+    <strong>4) <code>fn_gayrimenkul_ara</code> (Çok Kriterli Portföy ve İlan Arama):</strong>
+    Şehir, ilçe, gayrimenkul türü, ilan tipi (Satılık/Kiralık), metrekare aralığı, azami fiyat ve serbest metin
+    kriterlerine göre <code>gayrimenkul</code>, alt tür tabloları, konum tabloları, sahiplik bilgisi ve aktif ilanları
+    birleştirerek filtrelenmiş sonuç tablosu döndürür. Uygulamadaki <em>Gayrimenkuller Arama</em> ekranı bu işlevi kullanır.
+  </li>
+  <li>
+    <strong>5) <code>fn_odeme_tahsil_et</code> (Kira Tahsilatı ve Gecikme Tutarı Hesaplama — Ek İşlev):</strong>
+    Bekleyen bir kira taksidini ödendi olarak işaretler, ödeme tarihi ile yöntemini kaydeder ve ödeme vade tarihini
+    geçmişse gecikilen gün sayısına göre gecikme tutarını hesaplayıp günceller. Uygulamadaki <em>Kira Ödeme Planı</em>
+    modülünde tahsilat işlemi için kullanılır.
+  </li>
+</ul>
+
+<h2>2. Tetikleyiciler (Triggers)</h2>
+<ul>
+  <li>
+    <strong>1) <code>trg_ilan_fiyat_gecmisi</code> (İlan Fiyat Değişikliği İzleme):</strong>
+    <code>ilan</code> tablosunda <code>fiyat</code> sütunu güncellendikten sonra (<code>AFTER UPDATE OF fiyat</code>) tetiklenir;
+    eski fiyat, yeni fiyat, değişim zamanı ve işlemi yapan kullanıcı bilgisini <code>ilan_fiyat_gecmisi</code>
+    tablosuna otomatik olarak yazar.
+  </li>
+  <li>
+    <strong>2) <code>trg_sozlesme_ilan_kapat</code> (Sözleşme Sonrası İlanı Otomatik Kapatma):</strong>
+    <code>sozlesme</code> tablosuna yeni bir kayıt eklendikten sonra (<code>AFTER INSERT</code>) tetiklenir ve sözleşmeye
+    konu olan ilanın durumunu otomatik olarak <code>Kapandi</code> değerine günceller.
+  </li>
+  <li>
+    <strong>3) <code>trg_randevu_cakisma_kontrol</code> (Danışman Randevu Saat Çakışması Engelleme):</strong>
+    <code>randevu</code> tablosunda ekleme veya güncelleme öncesinde (<code>BEFORE INSERT OR UPDATE</code>) tetiklenir;
+    iptal edilmemiş randevular için aynı danışmanın 1 saatlik zaman dilimi içinde çakışan başka bir randevusu varsa
+    işlemi hata mesajıyla reddeder.
+  </li>
+  <li>
+    <strong>4) <code>trg_daire_tur_kontrol</code>, <code>trg_villa_tur_kontrol</code>, <code>trg_arsa_tur_kontrol</code>, <code>trg_isyeri_tur_kontrol</code> (Kalıtım Tutarlılığı ve Ayrıklık):</strong>
+    Dört alt tür tablosunda ekleme ve güncelleme öncesinde çalışarak üst tablodaki <code>tur</code> değerinin ilgili
+    alt tabloyla eşleştiğini ve aynı gayrimenkulün birden fazla alt tabloda yer almadığını (disjoint genelleme) denetler.
+  </li>
+  <li>
+    <strong>5) <code>trg_ilan_yetki_dogrula</code> (Yetki Sözleşmesi Geçerlilik Kontrolü — Ek Tetikleyici):</strong>
+    <code>ilan</code> tablosuna ekleme öncesinde seçilen yetki sözleşmesinin aynı gayrimenkule ait, aktif ve geçerli tarih
+    aralığında olduğunu doğrular.
+  </li>
+  <li>
+    <strong>6) <code>trg_sozlesme_silme_engelle</code> (Mali Kayıt Bütünlüğü — Ek Tetikleyici):</strong>
+    <code>sozlesme</code> tablosundan fiziksel <code>DELETE</code> işlemini engeller ve kayıtların yalnızca <code>Iptal</code>
+    durumuyla izlenmesini zorunlu kılar.
+  </li>
+</ul>
+
+<!-- e) EKRAN GÖRÜNTÜLERİ -->
+<h1 class="page-break">e) Arama, Ekleme, Silme ve Güncelleme Ekran Görüntüleri</h1>
+<p>
+  Aşağıdaki ekran görüntüleri, PostgreSQL 18 veritabanına JDBC üzerinden bağlı çalışan Java 17 EGYS Web Uygulamasından
+  canlı test senaryoları sırasında alınmıştır.
+</p>
+
+                <div class="figure">
+                  <img src="file:///Users/trn/Desktop/ads%C4%B1z%20klas%C3%B6r/ders/EGYS/report/screenshots/01_dashboard.png" alt="Şekil 2: Sistem Giriş Sonrası Genel Bakış (Dashboard) ve Fiyat Değişiklik Logu" />
+                  <div class="caption">Şekil 2: Sistem Giriş Sonrası Genel Bakış (Dashboard) ve Fiyat Değişiklik Logu</div>
+                </div>
+                
+                <div class="figure">
+                  <img src="file:///Users/trn/Desktop/ads%C4%B1z%20klas%C3%B6r/ders/EGYS/report/screenshots/02_arama.png" alt="Şekil 3: Arama İşlemi — fn_gayrimenkul_ara() ile Filtreli Gayrimenkul Arama" />
+                  <div class="caption">Şekil 3: Arama İşlemi — fn_gayrimenkul_ara() ile Filtreli Gayrimenkul Arama</div>
+                </div>
+                
+                <div class="figure">
+                  <img src="file:///Users/trn/Desktop/ads%C4%B1z%20klas%C3%B6r/ders/EGYS/report/screenshots/03_ekleme.png" alt="Şekil 4: Ekleme İşlemi — fn_gayrimenkul_ekle() ile Kalıtımlı Gayrimenkul Ekleme Formu" />
+                  <div class="caption">Şekil 4: Ekleme İşlemi — fn_gayrimenkul_ekle() ile Kalıtımlı Gayrimenkul Ekleme Formu</div>
+                </div>
+                
+                <div class="figure">
+                  <img src="file:///Users/trn/Desktop/ads%C4%B1z%20klas%C3%B6r/ders/EGYS/report/screenshots/04_ekleme_sonuc.png" alt="Şekil 5: Ekleme İşlemi Sonucu — Veritabanına Başarılı Kayıt Bildirimi" />
+                  <div class="caption">Şekil 5: Ekleme İşlemi Sonucu — Veritabanına Başarılı Kayıt Bildirimi</div>
+                </div>
+                
+                <div class="figure">
+                  <img src="file:///Users/trn/Desktop/ads%C4%B1z%20klas%C3%B6r/ders/EGYS/report/screenshots/05_guncelleme.png" alt="Şekil 6: Güncelleme İşlemi — İlan Fiyat Güncelleme ve Tetikleyici Tabanlı Fiyat Geçmişi" />
+                  <div class="caption">Şekil 6: Güncelleme İşlemi — İlan Fiyat Güncelleme ve Tetikleyici Tabanlı Fiyat Geçmişi</div>
+                </div>
+                
+                <div class="figure">
+                  <img src="file:///Users/trn/Desktop/ads%C4%B1z%20klas%C3%B6r/ders/EGYS/report/screenshots/06_silme_tetikleyici.png" alt="Şekil 7: Silme İşlemi — Gayrimenkul Kaydının Silinmesi" />
+                  <div class="caption">Şekil 7: Silme İşlemi — Gayrimenkul Kaydının Silinmesi</div>
+                </div>
+                
+                <div class="figure">
+                  <img src="file:///Users/trn/Desktop/ads%C4%B1z%20klas%C3%B6r/ders/EGYS/report/screenshots/06b_tetikleyici_koruma.png" alt="Şekil 8: Tetikleyici Koruması — Sözleşme Fiziksel Silme Engeli (trg_sozlesme_silme_engelle)" />
+                  <div class="caption">Şekil 8: Tetikleyici Koruması — Sözleşme Fiziksel Silme Engeli (trg_sozlesme_silme_engelle)</div>
+                </div>
+                
+                <div class="figure">
+                  <img src="file:///Users/trn/Desktop/ads%C4%B1z%20klas%C3%B6r/ders/EGYS/report/screenshots/07_sozlesme_odeme.png" alt="Şekil 9: Sözleşme İmzalama (fn_sozlesme_imzala) ve Kira Ödeme Planı / Tahsilat" />
+                  <div class="caption">Şekil 9: Sözleşme İmzalama (fn_sozlesme_imzala) ve Kira Ödeme Planı / Tahsilat</div>
+                </div>
+                
+
+<!-- f) UYGULAMANIN KAYNAK KODLARI -->
+<h1 class="page-break">f) Uygulamanın Kaynak Kodları</h1>
+<p>
+  <strong>GitHub Kaynak Kod Deposu:</strong> <code>https://github.com/Turan16-k/EGYS</code><br>
+  Depoda PostgreSQL SQL betikleri (<code>sql/</code>), Java 17 JDBC sunucu kodları (<code>src/com/egys/</code>),
+  web arayüzü dosyaları (<code>web/</code>), yapılandırma dosyası (<code>config/db.properties</code>) ve çalıştırma betiği
+  (<code>run.sh</code>) yer almaktadır. Aşağıda Java sunucu tarafındaki temel kaynak dosyalar sunulmuştur.
+</p>
+
+<h2>1. Main.java (HTTP Sunucu ve Yönlendirme)</h2>
+<div class="code-block">package com.egys;
+
+import com.sun.net.httpserver.HttpExchange;
+import com.sun.net.httpserver.HttpServer;
+import java.io.IOException;
+import java.io.OutputStream;
+import java.net.InetSocketAddress;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.concurrent.Executors;
+
+/**
+ * EGYS Java Web Uygulamasi giris noktasi (JDK 17 HttpServer + PostgreSQL JDBC).
+ */
+public final class Main {
+    private static final Path WEB_ROOT = Path.of(&quot;web&quot;).toAbsolutePath().normalize();
+
+    public static void main(String[] args) throws IOException {
+        int port = Database.getServerPort();
+        HttpServer server = HttpServer.create(new InetSocketAddress(&quot;127.0.0.1&quot;, port), 0);
+        server.setExecutor(Executors.newFixedThreadPool(8));
+
+        server.createContext(&quot;/api/login&quot;, AuthHandler::handleLogin);
+        server.createContext(&quot;/api/logout&quot;, AuthHandler::handleLogout);
+        server.createContext(&quot;/api/me&quot;, AuthHandler::handleMe);
+
+        server.createContext(&quot;/api/&quot;, ex -&gt; {
+            AuthHandler.SessionUser user = AuthHandler.getSessionUser(ex);
+            if (user == null) {
+                Database.sendError(ex, 401, &quot;Devam etmek için giriş yapmalısınız.&quot;);
+                return;
+            }
+            ApiHandler.handle(ex, user);
+        });
+
+        server.createContext(&quot;/&quot;, Main::serveStatic);
+        server.start();
+        System.out.println(&quot;EGYS Web Uygulaması çalışıyor: http://localhost:&quot; + port);
+    }
+
+    private static void serveStatic(HttpExchange ex) throws IOException {
+        String reqPath = ex.getRequestURI().getPath();
+        if (reqPath.equals(&quot;/&quot;)) reqPath = &quot;/index.html&quot;;
+        Path target = WEB_ROOT.resolve(reqPath.substring(1)).normalize();
+        if (!target.startsWith(WEB_ROOT) || !Files.exists(target) || Files.isDirectory(target)) {
+            target = WEB_ROOT.resolve(&quot;index.html&quot;);
+        }
+        byte[] bytes = Files.readAllBytes(target);
+        ex.getResponseHeaders().set(&quot;Content-Type&quot;, contentType(target.toString()));
+        ex.sendResponseHeaders(200, bytes.length);
+        try (OutputStream os = ex.getResponseBody()) {
+            os.write(bytes);
+        }
+    }
+
+    private static String contentType(String name) {
+        if (name.endsWith(&quot;.html&quot;)) return &quot;text/html; charset=UTF-8&quot;;
+        if (name.endsWith(&quot;.css&quot;)) return &quot;text/css; charset=UTF-8&quot;;
+        if (name.endsWith(&quot;.js&quot;)) return &quot;application/javascript; charset=UTF-8&quot;;
+        if (name.endsWith(&quot;.svg&quot;)) return &quot;image/svg+xml&quot;;
+        if (name.endsWith(&quot;.png&quot;)) return &quot;image/png&quot;;
+        return &quot;application/octet-stream&quot;;
+    }
+}
+</div>
+
+<h2>2. Database.java (PostgreSQL JDBC Bağlantısı ve JSON Yardımcıları)</h2>
+<div class="code-block">package com.egys;
+
+import com.sun.net.httpserver.HttpExchange;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.math.BigDecimal;
+import java.net.URLDecoder;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.ResultSetMetaData;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Properties;
+
+/**
+ * PostgreSQL JDBC baglantisi, JSON donusumleri ve ortak HTTP yanit yardimcilari.
+ */
+public final class Database {
+    private static String dbUrl;
+    private static String dbUser;
+    private static String dbPassword;
+    private static int serverPort = 8080;
+
+    static {
+        loadConfig();
+    }
+
+    private Database() {}
+
+    public static void loadConfig() {
+        Properties props = new Properties();
+        try (InputStream in = new FileInputStream(&quot;config/db.properties&quot;)) {
+            props.load(in);
+        } catch (IOException ignored) {
+        }
+        dbUrl = envOrProp(&quot;EGYS_DB_URL&quot;, props, &quot;db.url&quot;, &quot;jdbc:postgresql://localhost:5432/egys&quot;);
+        dbUser = envOrProp(&quot;EGYS_DB_USER&quot;, props, &quot;db.user&quot;, &quot;postgres&quot;);
+        dbPassword = envOrProp(&quot;EGYS_DB_PASSWORD&quot;, props, &quot;db.password&quot;, &quot;postgres&quot;);
+        String portStr = envOrProp(&quot;EGYS_PORT&quot;, props, &quot;server.port&quot;, &quot;8080&quot;);
+        try {
+            serverPort = Integer.parseInt(portStr.trim());
+        } catch (NumberFormatException ignored) {
+            serverPort = 8080;
+        }
+    }
+
+    private static String envOrProp(String envKey, Properties props, String propKey, String def) {
+        String env = System.getenv(envKey);
+        if (env != null &amp;&amp; !env.isBlank()) return env;
+        String val = props.getProperty(propKey);
+        return (val != null &amp;&amp; !val.isBlank()) ? val.trim() : def;
+    }
+
+    public static int getServerPort() {
+        return serverPort;
+    }
+
+    public static Connection getConnection() throws SQLException {
+        return DriverManager.getConnection(dbUrl, dbUser, dbPassword);
+    }
+
+    public static String sha256(String input) {
+        try {
+            MessageDigest md = MessageDigest.getInstance(&quot;SHA-256&quot;);
+            byte[] hash = md.digest(input.getBytes(StandardCharsets.UTF_8));
+            StringBuilder hex = new StringBuilder();
+            for (byte b : hash) {
+                hex.append(String.format(&quot;%02x&quot;, b));
+            }
+            return hex.toString();
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public static List&lt;Map&lt;String, Object&gt;&gt; queryList(Connection conn, String sql, Object... params) throws SQLException {
+        try (PreparedStatement ps = prepare(conn, sql, params);
+             ResultSet rs = ps.executeQuery()) {
+            return readResultSet(rs);
+        }
+    }
+
+    public static Map&lt;String, Object&gt; queryOne(Connection conn, String sql, Object... params) throws SQLException {
+        List&lt;Map&lt;String, Object&gt;&gt; rows = queryList(conn, sql, params);
+        return rows.isEmpty() ? null : rows.get(0);
+    }
+
+    public static int executeUpdate(Connection conn, String sql, Object... params) throws SQLException {
+        try (PreparedStatement ps = prepare(conn, sql, params)) {
+            return ps.executeUpdate();
+        }
+    }
+
+    public static void setSessionUserId(Connection conn, Integer userId) throws SQLException {
+        String val = (userId == null) ? &quot;&quot; : String.valueOf(userId);
+        try (PreparedStatement ps = conn.prepareStatement(&quot;SELECT set_config(&#x27;egys.kullanici_id&#x27;, ?, FALSE)&quot;)) {
+            ps.setString(1, val);
+            ps.execute();
+        }
+    }
+
+    private static PreparedStatement prepare(Connection conn, String sql, Object... params) throws SQLException {
+        PreparedStatement ps = conn.prepareStatement(sql);
+        for (int i = 0; i &lt; params.length; i++) {
+            ps.setObject(i + 1, params[i]);
+        }
+        return ps;
+    }
+
+    public static List&lt;Map&lt;String, Object&gt;&gt; readResultSet(ResultSet rs) throws SQLException {
+        List&lt;Map&lt;String, Object&gt;&gt; list = new ArrayList&lt;&gt;();
+        ResultSetMetaData meta = rs.getMetaData();
+        int cols = meta.getColumnCount();
+        while (rs.next()) {
+            Map&lt;String, Object&gt; row = new LinkedHashMap&lt;&gt;();
+            for (int i = 1; i &lt;= cols; i++) {
+                row.put(meta.getColumnLabel(i), rs.getObject(i));
+            }
+            list.add(row);
+        }
+        return list;
+    }
+
+    public static String readBody(HttpExchange ex) throws IOException {
+        try (InputStream is = ex.getRequestBody()) {
+            return new String(is.readAllBytes(), StandardCharsets.UTF_8);
+        }
+    }
+
+    public static Map&lt;String, String&gt; parseQuery(String rawQuery) {
+        Map&lt;String, String&gt; map = new LinkedHashMap&lt;&gt;();
+        if (rawQuery == null || rawQuery.isBlank()) return map;
+        for (String pair : rawQuery.split(&quot;&amp;&quot;)) {
+            int idx = pair.indexOf(&#x27;=&#x27;);
+            if (idx &gt; 0) {
+                String k = URLDecoder.decode(pair.substring(0, idx), StandardCharsets.UTF_8);
+                String v = URLDecoder.decode(pair.substring(idx + 1), StandardCharsets.UTF_8);
+                map.put(k, v);
+            }
+        }
+        return map;
+    }
+
+    public static void sendJson(HttpExchange ex, int status, Object data) throws IOException {
+        byte[] bytes = toJson(data).getBytes(StandardCharsets.UTF_8);
+        ex.getResponseHeaders().set(&quot;Content-Type&quot;, &quot;application/json; charset=UTF-8&quot;);
+        ex.getResponseHeaders().set(&quot;Cache-Control&quot;, &quot;no-store&quot;);
+        ex.sendResponseHeaders(status, bytes.length);
+        try (OutputStream os = ex.getResponseBody()) {
+            os.write(bytes);
+        }
+    }
+
+    public static void sendError(HttpExchange ex, int status, String message) throws IOException {
+        Map&lt;String, Object&gt; err = new LinkedHashMap&lt;&gt;();
+        err.put(&quot;error&quot;, cleanPgError(message));
+        sendJson(ex, status, err);
+    }
+
+    public static String cleanPgError(String msg) {
+        if (msg == null) return &quot;Bilinmeyen veritabanı hatası.&quot;;
+        int whereIdx = msg.indexOf(&quot;\n  Where:&quot;);
+        if (whereIdx &gt; 0) msg = msg.substring(0, whereIdx);
+        msg = msg.replace(&quot;ERROR: &quot;, &quot;&quot;).trim();
+        return msg;
+    }
+
+    @SuppressWarnings(&quot;unchecked&quot;)
+    public static String toJson(Object val) {
+        if (val == null) return &quot;null&quot;;
+        if (val instanceof Boolean || val instanceof Number) return val.toString();
+        if (val instanceof Map&lt;?, ?&gt; map) {
+            StringBuilder sb = new StringBuilder(&quot;{&quot;);
+            boolean first = true;
+            for (Map.Entry&lt;?, ?&gt; e : map.entrySet()) {
+                if (!first) sb.append(&#x27;,&#x27;);
+                first = false;
+                sb.append(jsonString(String.valueOf(e.getKey()))).append(&#x27;:&#x27;).append(toJson(e.getValue()));
+            }
+            return sb.append(&#x27;}&#x27;).toString();
+        }
+        if (val instanceof Iterable&lt;?&gt; list) {
+            StringBuilder sb = new StringBuilder(&quot;[&quot;);
+            boolean first = true;
+            for (Object item : list) {
+                if (!first) sb.append(&#x27;,&#x27;);
+                first = false;
+                sb.append(toJson(item));
+            }
+            return sb.append(&#x27;]&#x27;).toString();
+        }
+        return jsonString(val.toString());
+    }
+
+    private static String jsonString(String s) {
+        StringBuilder sb = new StringBuilder(&quot;\&quot;&quot;);
+        for (int i = 0; i &lt; s.length(); i++) {
+            char c = s.charAt(i);
+            switch (c) {
+                case &#x27;&quot;&#x27; -&gt; sb.append(&quot;\\\&quot;&quot;);
+                case &#x27;\\&#x27; -&gt; sb.append(&quot;\\\\&quot;);
+                case &#x27;\b&#x27; -&gt; sb.append(&quot;\\b&quot;);
+                case &#x27;\f&#x27; -&gt; sb.append(&quot;\\f&quot;);
+                case &#x27;\n&#x27; -&gt; sb.append(&quot;\\n&quot;);
+                case &#x27;\r&#x27; -&gt; sb.append(&quot;\\r&quot;);
+                case &#x27;\t&#x27; -&gt; sb.append(&quot;\\t&quot;);
+                default -&gt; {
+                    if (c &lt; 0x20) sb.append(String.format(&quot;\\u%04x&quot;, (int) c));
+                    else sb.append(c);
+                }
+            }
+        }
+        return sb.append(&#x27;&quot;&#x27;).toString();
+    }
+
+    /**
+     * Duz JSON nesnelerini (String, Sayi, Boolean, null) guvenli bicimde cozumler.
+     */
+    public static Map&lt;String, Object&gt; parseJsonObject(String json) {
+        Map&lt;String, Object&gt; out = new LinkedHashMap&lt;&gt;();
+        if (json == null) return out;
+        String s = json.trim();
+        if (s.isEmpty() || s.equals(&quot;{}&quot;)) return out;
+        if (!s.startsWith(&quot;{&quot;) || !s.endsWith(&quot;}&quot;)) {
+            throw new IllegalArgumentException(&quot;Geçersiz JSON gövdesi.&quot;);
+        }
+        int i = 1;
+        int n = s.length() - 1;
+        while (i &lt; n) {
+            while (i &lt; n &amp;&amp; (Character.isWhitespace(s.charAt(i)) || s.charAt(i) == &#x27;,&#x27;)) i++;
+            if (i &gt;= n) break;
+            if (s.charAt(i) != &#x27;&quot;&#x27;) throw new IllegalArgumentException(&quot;JSON anahtarı bekleniyor.&quot;);
+            int[] keyEnd = new int[1];
+            String key = readJsonString(s, i, keyEnd);
+            i = keyEnd[0];
+            while (i &lt; n &amp;&amp; Character.isWhitespace(s.charAt(i))) i++;
+            if (i &gt;= n || s.charAt(i) != &#x27;:&#x27;) throw new IllegalArgumentException(&quot;&#x27;:&#x27; bekleniyor.&quot;);
+            i++;
+            while (i &lt; n &amp;&amp; Character.isWhitespace(s.charAt(i))) i++;
+            Object val;
+            if (i &lt; n &amp;&amp; s.charAt(i) == &#x27;&quot;&#x27;) {
+                int[] valEnd = new int[1];
+                val = readJsonString(s, i, valEnd);
+                i = valEnd[0];
+            } else {
+                int start = i;
+                while (i &lt; n &amp;&amp; s.charAt(i) != &#x27;,&#x27;) i++;
+                String tok = s.substring(start, i).trim();
+                if (tok.equals(&quot;null&quot;)) val = null;
+                else if (tok.equals(&quot;true&quot;)) val = Boolean.TRUE;
+                else if (tok.equals(&quot;false&quot;)) val = Boolean.FALSE;
+                else if (tok.contains(&quot;.&quot;)) val = new BigDecimal(tok);
+                else val = Long.parseLong(tok);
+            }
+            out.put(key, val);
+        }
+        return out;
+    }
+
+    private static String readJsonString(String s, int start, int[] nextIdx) {
+        StringBuilder sb = new StringBuilder();
+        int i = start + 1;
+        while (i &lt; s.length()) {
+            char c = s.charAt(i++);
+            if (c == &#x27;&quot;&#x27;) {
+                nextIdx[0] = i;
+                return sb.toString();
+            }
+            if (c == &#x27;\\&#x27; &amp;&amp; i &lt; s.length()) {
+                char esc = s.charAt(i++);
+                switch (esc) {
+                    case &#x27;&quot;&#x27; -&gt; sb.append(&#x27;&quot;&#x27;);
+                    case &#x27;\\&#x27; -&gt; sb.append(&#x27;\\&#x27;);
+                    case &#x27;/&#x27; -&gt; sb.append(&#x27;/&#x27;);
+                    case &#x27;b&#x27; -&gt; sb.append(&#x27;\b&#x27;);
+                    case &#x27;f&#x27; -&gt; sb.append(&#x27;\f&#x27;);
+                    case &#x27;n&#x27; -&gt; sb.append(&#x27;\n&#x27;);
+                    case &#x27;r&#x27; -&gt; sb.append(&#x27;\r&#x27;);
+                    case &#x27;t&#x27; -&gt; sb.append(&#x27;\t&#x27;);
+                    case &#x27;u&#x27; -&gt; {
+                        if (i + 4 &lt;= s.length()) {
+                            sb.append((char) Integer.parseInt(s.substring(i, i + 4), 16));
+                            i += 4;
+                        }
+                    }
+                    default -&gt; sb.append(esc);
+                }
+            } else {
+                sb.append(c);
+            }
+        }
+        throw new IllegalArgumentException(&quot;Kapanmamış JSON metni.&quot;);
+    }
+
+    public static String str(Map&lt;String, Object&gt; m, String k) {
+        Object v = m.get(k);
+        if (v == null) return null;
+        String s = v.toString().trim();
+        return s.isEmpty() ? null : s;
+    }
+
+    public static Integer intVal(Map&lt;String, Object&gt; m, String k) {
+        Object v = m.get(k);
+        if (v == null) return null;
+        String s = v.toString().trim();
+        return s.isEmpty() ? null : Integer.valueOf(s.split(&quot;\\.&quot;)[0]);
+    }
+
+    public static BigDecimal decVal(Map&lt;String, Object&gt; m, String k) {
+        Object v = m.get(k);
+        if (v == null) return null;
+        String s = v.toString().trim();
+        return s.isEmpty() ? null : new BigDecimal(s);
+    }
+
+    public static Boolean boolVal(Map&lt;String, Object&gt; m, String k, boolean def) {
+        Object v = m.get(k);
+        if (v == null) return def;
+        if (v instanceof Boolean b) return b;
+        return Boolean.parseBoolean(v.toString());
+    }
+
+    public static java.sql.Date dateVal(Map&lt;String, Object&gt; m, String k) {
+        String s = str(m, k);
+        return s == null ? null : java.sql.Date.valueOf(s);
+    }
+
+    public static java.sql.Timestamp tsVal(Map&lt;String, Object&gt; m, String k) {
+        String s = str(m, k);
+        if (s == null) return null;
+        String norm = s.replace(&#x27;T&#x27;, &#x27; &#x27;);
+        if (norm.length() == 16) norm += &quot;:00&quot;;
+        return java.sql.Timestamp.valueOf(norm);
+    }
+}
+</div>
+
+<h2>3. AuthHandler.java (Rol Bazlı Oturum Yönetimi)</h2>
+<div class="code-block">package com.egys;
+
+import com.sun.net.httpserver.HttpExchange;
+import java.io.IOException;
+import java.sql.Connection;
+import java.sql.SQLException;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+
+/**
+ * Oturum yonetimi ve rol bazli kimlik dogrulama (Yonetici / Danisman).
+ */
+public final class AuthHandler {
+    public static final class SessionUser {
+        public final int kullaniciId;
+        public final String kullaniciAdi;
+        public final String rol;
+        public final Integer danismanId;
+        public final String adSoyad;
+
+        public SessionUser(int kullaniciId, String kullaniciAdi, String rol, Integer danismanId, String adSoyad) {
+            this.kullaniciId = kullaniciId;
+            this.kullaniciAdi = kullaniciAdi;
+            this.rol = rol;
+            this.danismanId = danismanId;
+            this.adSoyad = adSoyad;
+        }
+
+        public boolean isYonetici() {
+            return &quot;Yonetici&quot;.equalsIgnoreCase(rol);
+        }
+
+        public Map&lt;String, Object&gt; toMap() {
+            Map&lt;String, Object&gt; m = new LinkedHashMap&lt;&gt;();
+            m.put(&quot;kullanici_id&quot;, kullaniciId);
+            m.put(&quot;kullanici_adi&quot;, kullaniciAdi);
+            m.put(&quot;rol&quot;, rol);
+            m.put(&quot;danisman_id&quot;, danismanId);
+            m.put(&quot;ad_soyad&quot;, adSoyad);
+            return m;
+        }
+    }
+
+    private static final Map&lt;String, SessionUser&gt; SESSIONS = new ConcurrentHashMap&lt;&gt;();
+
+    private AuthHandler() {}
+
+    public static SessionUser getSessionUser(HttpExchange ex) {
+        String cookieHeader = ex.getRequestHeaders().getFirst(&quot;Cookie&quot;);
+        if (cookieHeader == null) return null;
+        for (String part : cookieHeader.split(&quot;;&quot;)) {
+            String[] kv = part.trim().split(&quot;=&quot;, 2);
+            if (kv.length == 2 &amp;&amp; &quot;EGYS_SID&quot;.equals(kv[0])) {
+                return SESSIONS.get(kv[1]);
+            }
+        }
+        return null;
+    }
+
+    public static void handleLogin(HttpExchange ex) throws IOException {
+        if (!&quot;POST&quot;.equalsIgnoreCase(ex.getRequestMethod())) {
+            Database.sendError(ex, 405, &quot;Yalnızca POST desteklenir.&quot;);
+            return;
+        }
+        try {
+            Map&lt;String, Object&gt; body = Database.parseJsonObject(Database.readBody(ex));
+            String username = Database.str(body, &quot;kullanici_adi&quot;);
+            String password = Database.str(body, &quot;sifre&quot;);
+            if (username == null || password == null) {
+                Database.sendError(ex, 400, &quot;Kullanıcı adı ve şifre zorunludur.&quot;);
+                return;
+            }
+            String hash = Database.sha256(password);
+            try (Connection conn = Database.getConnection()) {
+                Map&lt;String, Object&gt; row = Database.queryOne(conn,
+                    &quot;&quot;&quot;
+                    SELECT k.kullanici_id, k.kullanici_adi, k.sifre_hash, k.rol, k.danisman_id, k.aktif_mi,
+                           COALESCE(d.ad || &#x27; &#x27; || d.soyad, &#x27;Sistem Yöneticisi&#x27;) AS ad_soyad
+                    FROM kullanici k
+                    LEFT JOIN danisman d ON d.danisman_id = k.danisman_id
+                    WHERE k.kullanici_adi = ?
+                    &quot;&quot;&quot;, username);
+                if (row == null) {
+                    Database.sendError(ex, 401, &quot;Kullanıcı adı veya şifre hatalı.&quot;);
+                    return;
+                }
+                if (!Boolean.TRUE.equals(row.get(&quot;aktif_mi&quot;))) {
+                    Database.sendError(ex, 403, &quot;Bu kullanıcı hesabı pasife alınmıştır.&quot;);
+                    return;
+                }
+                String storedHash = String.valueOf(row.get(&quot;sifre_hash&quot;));
+                if (!storedHash.equalsIgnoreCase(hash) &amp;&amp; !storedHash.equals(password)) {
+                    Database.sendError(ex, 401, &quot;Kullanıcı adı veya şifre hatalı.&quot;);
+                    return;
+                }
+                int kId = ((Number) row.get(&quot;kullanici_id&quot;)).intValue();
+                Database.executeUpdate(conn, &quot;UPDATE kullanici SET son_giris = CURRENT_TIMESTAMP WHERE kullanici_id = ?&quot;, kId);
+                Integer dId = row.get(&quot;danisman_id&quot;) == null ? null : ((Number) row.get(&quot;danisman_id&quot;)).intValue();
+                SessionUser user = new SessionUser(
+                    kId,
+                    String.valueOf(row.get(&quot;kullanici_adi&quot;)),
+                    String.valueOf(row.get(&quot;rol&quot;)),
+                    dId,
+                    String.valueOf(row.get(&quot;ad_soyad&quot;))
+                );
+                String sid = UUID.randomUUID().toString();
+                SESSIONS.put(sid, user);
+                ex.getResponseHeaders().add(&quot;Set-Cookie&quot;, &quot;EGYS_SID=&quot; + sid + &quot;; Path=/; HttpOnly; SameSite=Lax&quot;);
+                Database.sendJson(ex, 200, user.toMap());
+            }
+        } catch (SQLException e) {
+            Database.sendError(ex, 500, e.getMessage());
+        } catch (Exception e) {
+            Database.sendError(ex, 400, e.getMessage());
+        }
+    }
+
+    public static void handleLogout(HttpExchange ex) throws IOException {
+        String cookieHeader = ex.getRequestHeaders().getFirst(&quot;Cookie&quot;);
+        if (cookieHeader != null) {
+            for (String part : cookieHeader.split(&quot;;&quot;)) {
+                String[] kv = part.trim().split(&quot;=&quot;, 2);
+                if (kv.length == 2 &amp;&amp; &quot;EGYS_SID&quot;.equals(kv[0])) {
+                    SESSIONS.remove(kv[1]);
+                }
+            }
+        }
+        ex.getResponseHeaders().add(&quot;Set-Cookie&quot;, &quot;EGYS_SID=; Path=/; Max-Age=0&quot;);
+        Database.sendJson(ex, 200, Map.of(&quot;ok&quot;, true));
+    }
+
+    public static void handleMe(HttpExchange ex) throws IOException {
+        SessionUser user = getSessionUser(ex);
+        if (user == null) {
+            Database.sendError(ex, 401, &quot;Oturum bulunamadı.&quot;);
+            return;
+        }
+        Database.sendJson(ex, 200, user.toMap());
+    }
+}
+</div>
+
+<h2>4. ApiHandler.java (Modüllerin CRUD ve Saklı Yordam / İşlev Çağrıları)</h2>
+<div class="code-block">package com.egys;
+
+import com.sun.net.httpserver.HttpExchange;
+import java.io.IOException;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * EGYS modullerinin (Gayrimenkul, Yetki, Ilan, Musteri, Randevu, Sozlesme/Odeme, Kullanici)
+ * Arama, Ekleme, Silme ve Guncelleme isteklerini PostgreSQL JDBC uzerinden yonetir.
+ */
+public final class ApiHandler {
+    private ApiHandler() {}
+
+    public static void handle(HttpExchange ex, AuthHandler.SessionUser user) throws IOException {
+        String path = ex.getRequestURI().getPath();
+        String method = ex.getRequestMethod().toUpperCase();
+        Map&lt;String, String&gt; query = Database.parseQuery(ex.getRequestURI().getRawQuery());
+
+        try (Connection conn = Database.getConnection()) {
+            Database.setSessionUserId(conn, user.kullaniciId);
+
+            if (path.equals(&quot;/api/dashboard&quot;) &amp;&amp; method.equals(&quot;GET&quot;)) {
+                handleDashboard(ex, conn, user);
+            } else if (path.equals(&quot;/api/lookups&quot;) &amp;&amp; method.equals(&quot;GET&quot;)) {
+                handleLookups(ex, conn, user);
+            } else if (path.startsWith(&quot;/api/properties&quot;)) {
+                handleProperties(ex, conn, path, method, query);
+            } else if (path.startsWith(&quot;/api/authorities&quot;)) {
+                handleAuthorities(ex, conn, path, method, query);
+            } else if (path.startsWith(&quot;/api/listings&quot;)) {
+                handleListings(ex, conn, user, path, method, query);
+            } else if (path.startsWith(&quot;/api/customers&quot;)) {
+                handleCustomers(ex, conn, path, method, query);
+            } else if (path.startsWith(&quot;/api/appointments&quot;)) {
+                handleAppointments(ex, conn, user, path, method, query);
+            } else if (path.startsWith(&quot;/api/contracts&quot;)) {
+                handleContracts(ex, conn, user, path, method, query);
+            } else if (path.startsWith(&quot;/api/payments&quot;)) {
+                handlePayments(ex, conn, user, path, method, query);
+            } else if (path.equals(&quot;/api/commissions&quot;) &amp;&amp; method.equals(&quot;GET&quot;)) {
+                handleCommissions(ex, conn, user, query);
+            } else if (path.startsWith(&quot;/api/users&quot;)) {
+                if (!user.isYonetici()) {
+                    Database.sendError(ex, 403, &quot;Kullanıcı yönetimi yalnızca Yönetici rolü içindir.&quot;);
+                    return;
+                }
+                handleUsers(ex, conn, path, method, query);
+            } else if (path.startsWith(&quot;/api/advisors&quot;)) {
+                handleAdvisors(ex, conn, user, path, method);
+            } else {
+                Database.sendError(ex, 404, &quot;API uç noktası bulunamadı: &quot; + path);
+            }
+        } catch (SQLException e) {
+            Database.sendError(ex, 400, e.getMessage());
+        } catch (Exception e) {
+            Database.sendError(ex, 400, e.getMessage());
+        }
+    }
+
+    private static Integer extractId(String path, String prefix) {
+        if (path.equals(prefix)) return null;
+        String rest = path.substring(prefix.length());
+        if (rest.startsWith(&quot;/&quot;)) rest = rest.substring(1);
+        int slash = rest.indexOf(&#x27;/&#x27;);
+        String num = slash &gt;= 0 ? rest.substring(0, slash) : rest;
+        return num.isEmpty() ? null : Integer.valueOf(num);
+    }
+
+    private static void handleDashboard(HttpExchange ex, Connection conn, AuthHandler.SessionUser user) throws SQLException, IOException {
+        Map&lt;String, Object&gt; stats = Database.queryOne(conn,
+            &quot;&quot;&quot;
+            SELECT
+                (SELECT COUNT(*) FROM gayrimenkul) AS toplam_gayrimenkul,
+                (SELECT COUNT(*) FROM ilan WHERE durum = &#x27;Aktif&#x27;) AS aktif_ilan,
+                (SELECT COUNT(*) FROM randevu WHERE durum = &#x27;Planlandi&#x27;) AS bekleyen_randevu,
+                (SELECT COUNT(*) FROM sozlesme WHERE durum = &#x27;Aktif&#x27;) AS aktif_sozlesme,
+                (SELECT COALESCE(SUM(tutar), 0) FROM komisyon) AS toplam_komisyon,
+                (SELECT COUNT(*) FROM odeme WHERE odendi_mi = FALSE) AS bekleyen_odeme
+            &quot;&quot;&quot;);
+        List&lt;Map&lt;String, Object&gt;&gt; sonIlanlar = Database.queryList(conn,
+            &quot;&quot;&quot;
+            SELECT i.ilan_id, g.tur, s.sehir_adi, il.ilce_adi, g.mahalle, i.ilan_tipi, i.fiyat, i.durum,
+                   d.ad || &#x27; &#x27; || d.soyad AS danisman
+            FROM ilan i
+            JOIN gayrimenkul g ON g.gayrimenkul_id = i.gayrimenkul_id
+            JOIN ilce il ON il.ilce_id = g.ilce_id
+            JOIN sehir s ON s.sehir_id = il.sehir_id
+            JOIN danisman d ON d.danisman_id = i.danisman_id
+            WHERE (? = TRUE OR i.danisman_id = ?)
+            ORDER BY i.ilan_id DESC
+            LIMIT 6
+            &quot;&quot;&quot;, user.isYonetici(), user.danismanId);
+        List&lt;Map&lt;String, Object&gt;&gt; fiyatGecmisi = Database.queryList(conn,
+            &quot;&quot;&quot;
+            SELECT fg.gecmis_id, fg.ilan_id, g.tur, il.ilce_adi, fg.eski_fiyat, fg.yeni_fiyat,
+                   TO_CHAR(fg.degisim_tarihi, &#x27;YYYY-MM-DD HH24:MI&#x27;) AS degisim_tarihi,
+                   COALESCE(k.kullanici_adi, &#x27;Sistem&#x27;) AS degistiren
+            FROM ilan_fiyat_gecmisi fg
+            JOIN ilan i ON i.ilan_id = fg.ilan_id
+            JOIN gayrimenkul g ON g.gayrimenkul_id = i.gayrimenkul_id
+            JOIN ilce il ON il.ilce_id = g.ilce_id
+            LEFT JOIN kullanici k ON k.kullanici_id = fg.degistiren_id
+            ORDER BY fg.gecmis_id DESC
+            LIMIT 6
+            &quot;&quot;&quot;);
+        Map&lt;String, Object&gt; out = new LinkedHashMap&lt;&gt;();
+        out.put(&quot;stats&quot;, stats);
+        out.put(&quot;son_ilanlar&quot;, sonIlanlar);
+        out.put(&quot;fiyat_gecmisi&quot;, fiyatGecmisi);
+        Database.sendJson(ex, 200, out);
+    }
+
+    private static void handleLookups(HttpExchange ex, Connection conn, AuthHandler.SessionUser user) throws SQLException, IOException {
+        Map&lt;String, Object&gt; out = new LinkedHashMap&lt;&gt;();
+        out.put(&quot;sehirler&quot;, Database.queryList(conn, &quot;SELECT sehir_id, sehir_adi FROM sehir ORDER BY sehir_adi&quot;));
+        out.put(&quot;ilceler&quot;, Database.queryList(conn, &quot;SELECT ilce_id, ilce_adi, sehir_id FROM ilce ORDER BY ilce_adi&quot;));
+        out.put(&quot;sahipler&quot;, Database.queryList(conn, &quot;SELECT sahip_id, ad || &#x27; &#x27; || soyad AS ad_soyad, tc_no, telefon FROM mulk_sahibi ORDER BY ad, soyad&quot;));
+        out.put(&quot;danismanlar&quot;, Database.queryList(conn, &quot;SELECT danisman_id, ad || &#x27; &#x27; || soyad AS ad_soyad, prim_orani FROM danisman ORDER BY ad, soyad&quot;));
+        out.put(&quot;musteriler&quot;, Database.queryList(conn, &quot;SELECT musteri_id, ad || &#x27; &#x27; || soyad AS ad_soyad, musteri_tipi, telefon FROM musteri ORDER BY ad, soyad&quot;));
+        out.put(&quot;ozellikler&quot;, Database.queryList(conn, &quot;SELECT ozellik_id, ozellik_adi FROM ozellik ORDER BY ozellik_adi&quot;));
+        out.put(&quot;gayrimenkuller&quot;, Database.queryList(conn,
+            &quot;&quot;&quot;
+            SELECT g.gayrimenkul_id, g.tur || &#x27; - &#x27; || il.ilce_adi || &#x27; / &#x27; || COALESCE(g.mahalle, &#x27;&#x27;) || &#x27; (&#x27; || g.metrekare || &#x27; m²)&#x27; AS etiket, g.tur
+            FROM gayrimenkul g
+            JOIN ilce il ON il.ilce_id = g.ilce_id
+            ORDER BY g.gayrimenkul_id DESC
+            &quot;&quot;&quot;));
+        out.put(&quot;aktif_ilanlar&quot;, Database.queryList(conn,
+            &quot;&quot;&quot;
+            SELECT i.ilan_id, i.ilan_tipi, i.fiyat, i.danisman_id,
+                   &#x27;#&#x27; || i.ilan_id || &#x27; &#x27; || g.tur || &#x27; (&#x27; || i.ilan_tipi || &#x27; - &#x27; || il.ilce_adi || &#x27;)&#x27; AS etiket
+            FROM ilan i
+            JOIN gayrimenkul g ON g.gayrimenkul_id = i.gayrimenkul_id
+            JOIN ilce il ON il.ilce_id = g.ilce_id
+            WHERE i.durum = &#x27;Aktif&#x27; AND (? = TRUE OR i.danisman_id = ?)
+            ORDER BY i.ilan_id DESC
+            &quot;&quot;&quot;, user.isYonetici(), user.danismanId));
+        Database.sendJson(ex, 200, out);
+    }
+
+    // --- 1. GAYRİMENKUL MODÜLÜ (fn_gayrimenkul_ara &amp; fn_gayrimenkul_ekle kullanır) ---
+    private static void handleProperties(HttpExchange ex, Connection conn, String path, String method, Map&lt;String, String&gt; query)
+            throws SQLException, IOException {
+        Integer id = extractId(path, &quot;/api/properties&quot;);
+        if (method.equals(&quot;GET&quot;) &amp;&amp; id == null) {
+            Integer sehirId = parseIntOrNull(query.get(&quot;sehir_id&quot;));
+            Integer ilceId = parseIntOrNull(query.get(&quot;ilce_id&quot;));
+            String tur = emptyToNull(query.get(&quot;tur&quot;));
+            String ilanTipi = emptyToNull(query.get(&quot;ilan_tipi&quot;));
+            java.math.BigDecimal minM2 = parseDecOrNull(query.get(&quot;min_m2&quot;));
+            java.math.BigDecimal maxFiyat = parseDecOrNull(query.get(&quot;max_fiyat&quot;));
+            String q = emptyToNull(query.get(&quot;q&quot;));
+
+            List&lt;Map&lt;String, Object&gt;&gt; rows = Database.queryList(conn,
+                &quot;SELECT * FROM fn_gayrimenkul_ara(?, ?, ?, ?, ?, NULL, ?, ?)&quot;,
+                sehirId, ilceId, tur, ilanTipi, minM2, maxFiyat, q);
+            Database.sendJson(ex, 200, rows);
+        } else if (method.equals(&quot;GET&quot;) &amp;&amp; id != null) {
+            Map&lt;String, Object&gt; prop = Database.queryOne(conn,
+                &quot;&quot;&quot;
+                SELECT g.*, il.ilce_adi, il.sehir_id, s.sehir_adi,
+                       d.kat_no, d.oda_sayisi AS d_oda_sayisi, d.asansor_var_mi, d.esyali_mi,
+                       v.bahce_m2, v.havuz_var_mi, v.kat_sayisi, v.oda_sayisi AS v_oda_sayisi,
+                       a.imar_durumu, a.ada_no, a.parsel_no,
+                       iy.isyeri_tipi, iy.vitrin_var_mi, iy.depo_var_mi,
+                       (SELECT gs.sahip_id FROM gayrimenkul_sahiplik gs WHERE gs.gayrimenkul_id = g.gayrimenkul_id LIMIT 1) AS sahip_id,
+                       (SELECT gs.hisse_orani FROM gayrimenkul_sahiplik gs WHERE gs.gayrimenkul_id = g.gayrimenkul_id LIMIT 1) AS hisse_orani
+                FROM gayrimenkul g
+                JOIN ilce il ON il.ilce_id = g.ilce_id
+                JOIN sehir s ON s.sehir_id = il.sehir_id
+                LEFT JOIN daire d ON d.gayrimenkul_id = g.gayrimenkul_id
+                LEFT JOIN villa v ON v.gayrimenkul_id = g.gayrimenkul_id
+                LEFT JOIN arsa a ON a.gayrimenkul_id = g.gayrimenkul_id
+                LEFT JOIN isyeri iy ON iy.gayrimenkul_id = g.gayrimenkul_id
+                WHERE g.gayrimenkul_id = ?
+                &quot;&quot;&quot;, id);
+            if (prop == null) {
+                Database.sendError(ex, 404, &quot;Gayrimenkul bulunamadı.&quot;);
+                return;
+            }
+            Database.sendJson(ex, 200, prop);
+        } else if (method.equals(&quot;POST&quot;) &amp;&amp; id == null) {
+            Map&lt;String, Object&gt; b = Database.parseJsonObject(Database.readBody(ex));
+            String sql = &quot;&quot;&quot;
+                SELECT fn_gayrimenkul_ekle(
+                    ?, ?, ?, ?, ?, ?, ?, ?,
+                    ?, ?, ?, ?,
+                    ?, ?, ?,
+                    ?, ?, ?,
+                    ?, ?, ?
+                ) AS gayrimenkul_id
+                &quot;&quot;&quot;;
+            Map&lt;String, Object&gt; res = Database.queryOne(conn, sql,
+                Database.str(b, &quot;adres&quot;),
+                Database.str(b, &quot;mahalle&quot;),
+                Database.decVal(b, &quot;metrekare&quot;),
+                Database.intVal(b, &quot;bina_yasi&quot;),
+                Database.str(b, &quot;tur&quot;),
+                Database.intVal(b, &quot;ilce_id&quot;),
+                Database.intVal(b, &quot;sahip_id&quot;),
+                Database.decVal(b, &quot;hisse_orani&quot;) != null ? Database.decVal(b, &quot;hisse_orani&quot;) : new java.math.BigDecimal(&quot;100.00&quot;),
+                Database.intVal(b, &quot;kat_no&quot;),
+                Database.str(b, &quot;oda_sayisi&quot;),
+                Database.boolVal(b, &quot;asansor_var_mi&quot;, false),
+                Database.boolVal(b, &quot;esyali_mi&quot;, false),
+                Database.decVal(b, &quot;bahce_m2&quot;) != null ? Database.decVal(b, &quot;bahce_m2&quot;) : java.math.BigDecimal.ZERO,
+                Database.boolVal(b, &quot;havuz_var_mi&quot;, false),
+                Database.intVal(b, &quot;kat_sayisi&quot;),
+                Database.str(b, &quot;imar_durumu&quot;),
+                Database.str(b, &quot;ada_no&quot;),
+                Database.str(b, &quot;parsel_no&quot;),
+                Database.str(b, &quot;isyeri_tipi&quot;),
+                Database.boolVal(b, &quot;vitrin_var_mi&quot;, false),
+                Database.boolVal(b, &quot;depo_var_mi&quot;, false)
+            );
+            Database.sendJson(ex, 201, res);
+        } else if (method.equals(&quot;PUT&quot;) &amp;&amp; id != null) {
+            Map&lt;String, Object&gt; b = Database.parseJsonObject(Database.readBody(ex));
+            conn.setAutoCommit(false);
+            try {
+                Map&lt;String, Object&gt; existing = Database.queryOne(conn, &quot;SELECT tur FROM gayrimenkul WHERE gayrimenkul_id = ?&quot;, id);
+                if (existing == null) {
+                    conn.rollback();
+                    Database.sendError(ex, 404, &quot;Gayrimenkul bulunamadı.&quot;);
+                    return;
+                }
+                String tur = String.valueOf(existing.get(&quot;tur&quot;));
+                Database.executeUpdate(conn,
+                    &quot;UPDATE gayrimenkul SET adres = ?, mahalle = ?, metrekare = ?, bina_yasi = ?, ilce_id = ? WHERE gayrimenkul_id = ?&quot;,
+                    Database.str(b, &quot;adres&quot;), Database.str(b, &quot;mahalle&quot;), Database.decVal(b, &quot;metrekare&quot;),
+                    Database.intVal(b, &quot;bina_yasi&quot;), Database.intVal(b, &quot;ilce_id&quot;), id);
+                switch (tur) {
+                    case &quot;Daire&quot; -&gt; Database.executeUpdate(conn,
+                        &quot;UPDATE daire SET kat_no = ?, oda_sayisi = ?, asansor_var_mi = ?, esyali_mi = ? WHERE gayrimenkul_id = ?&quot;,
+                        Database.intVal(b, &quot;kat_no&quot;), Database.str(b, &quot;oda_sayisi&quot;),
+                        Database.boolVal(b, &quot;asansor_var_mi&quot;, false), Database.boolVal(b, &quot;esyali_mi&quot;, false), id);
+                    case &quot;Villa&quot; -&gt; Database.executeUpdate(conn,
+                        &quot;UPDATE villa SET bahce_m2 = ?, havuz_var_mi = ?, kat_sayisi = ?, oda_sayisi = ? WHERE gayrimenkul_id = ?&quot;,
+                        Database.decVal(b, &quot;bahce_m2&quot;), Database.boolVal(b, &quot;havuz_var_mi&quot;, false),
+                        Database.intVal(b, &quot;kat_sayisi&quot;), Database.str(b, &quot;oda_sayisi&quot;), id);
+                    case &quot;Arsa&quot; -&gt; Database.executeUpdate(conn,
+                        &quot;UPDATE arsa SET imar_durumu = ?, ada_no = ?, parsel_no = ? WHERE gayrimenkul_id = ?&quot;,
+                        Database.str(b, &quot;imar_durumu&quot;), Database.str(b, &quot;ada_no&quot;), Database.str(b, &quot;parsel_no&quot;), id);
+                    case &quot;Isyeri&quot; -&gt; Database.executeUpdate(conn,
+                        &quot;UPDATE isyeri SET isyeri_tipi = ?, vitrin_var_mi = ?, depo_var_mi = ? WHERE gayrimenkul_id = ?&quot;,
+                        Database.str(b, &quot;isyeri_tipi&quot;), Database.boolVal(b, &quot;vitrin_var_mi&quot;, false),
+                        Database.boolVal(b, &quot;depo_var_mi&quot;, false), id);
+                }
+                conn.commit();
+                Database.sendJson(ex, 200, Map.of(&quot;ok&quot;, true));
+            } catch (SQLException err) {
+                conn.rollback();
+                throw err;
+            } finally {
+                conn.setAutoCommit(true);
+            }
+        } else if (method.equals(&quot;DELETE&quot;) &amp;&amp; id != null) {
+            int n = Database.executeUpdate(conn, &quot;DELETE FROM gayrimenkul WHERE gayrimenkul_id = ?&quot;, id);
+            if (n == 0) Database.sendError(ex, 404, &quot;Gayrimenkul bulunamadı.&quot;);
+            else Database.sendJson(ex, 200, Map.of(&quot;ok&quot;, true));
+        } else {
+            Database.sendError(ex, 405, &quot;Desteklenmeyen yöntem.&quot;);
+        }
+    }
+
+    // --- 2. YETKİ SÖZLEŞMELERİ MODÜLÜ ---
+    private static void handleAuthorities(HttpExchange ex, Connection conn, String path, String method, Map&lt;String, String&gt; query)
+            throws SQLException, IOException {
+        Integer id = extractId(path, &quot;/api/authorities&quot;);
+        if (method.equals(&quot;GET&quot;)) {
+            String q = emptyToNull(query.get(&quot;q&quot;));
+            String durum = emptyToNull(query.get(&quot;durum&quot;));
+            List&lt;Map&lt;String, Object&gt;&gt; rows = Database.queryList(conn,
+                &quot;&quot;&quot;
+                SELECT y.*, g.tur || &#x27; - &#x27; || il.ilce_adi || &#x27; / &#x27; || COALESCE(g.mahalle,&#x27;&#x27;) AS gayrimenkul_ozet,
+                       ms.ad || &#x27; &#x27; || ms.soyad AS sahip_ad_soyad
+                FROM yetki_sozlesmesi y
+                JOIN gayrimenkul g ON g.gayrimenkul_id = y.gayrimenkul_id
+                JOIN ilce il ON il.ilce_id = g.ilce_id
+                JOIN mulk_sahibi ms ON ms.sahip_id = y.sahip_id
+                WHERE (?::VARCHAR IS NULL OR y.durum = ?)
+                  AND (?::VARCHAR IS NULL OR g.adres ILIKE &#x27;%&#x27; || ? || &#x27;%&#x27; OR ms.ad ILIKE &#x27;%&#x27; || ? || &#x27;%&#x27; OR ms.soyad ILIKE &#x27;%&#x27; || ? || &#x27;%&#x27;)
+                ORDER BY y.yetki_id DESC
+                &quot;&quot;&quot;, durum, durum, q, q, q, q);
+            Database.sendJson(ex, 200, rows);
+        } else if (method.equals(&quot;POST&quot;)) {
+            Map&lt;String, Object&gt; b = Database.parseJsonObject(Database.readBody(ex));
+            Map&lt;String, Object&gt; row = Database.queryOne(conn,
+                &quot;&quot;&quot;
+                INSERT INTO yetki_sozlesmesi (gayrimenkul_id, sahip_id, baslangic_tarihi, bitis_tarihi, komisyon_orani, munhasir_mi, durum)
+                VALUES (?, ?, ?, ?, ?, ?, COALESCE(?, &#x27;Aktif&#x27;))
+                RETURNING yetki_id
+                &quot;&quot;&quot;,
+                Database.intVal(b, &quot;gayrimenkul_id&quot;), Database.intVal(b, &quot;sahip_id&quot;),
+                Database.dateVal(b, &quot;baslangic_tarihi&quot;), Database.dateVal(b, &quot;bitis_tarihi&quot;),
+                Database.decVal(b, &quot;komisyon_orani&quot;), Database.boolVal(b, &quot;munhasir_mi&quot;, false),
+                Database.str(b, &quot;durum&quot;));
+            Database.sendJson(ex, 201, row);
+        } else if (method.equals(&quot;PUT&quot;) &amp;&amp; id != null) {
+            Map&lt;String, Object&gt; b = Database.parseJsonObject(Database.readBody(ex));
+            Database.executeUpdate(conn,
+                &quot;&quot;&quot;
+                UPDATE yetki_sozlesmesi
+                SET baslangic_tarihi = ?, bitis_tarihi = ?, komisyon_orani = ?, munhasir_mi = ?, durum = ?
+                WHERE yetki_id = ?
+                &quot;&quot;&quot;,
+                Database.dateVal(b, &quot;baslangic_tarihi&quot;), Database.dateVal(b, &quot;bitis_tarihi&quot;),
+                Database.decVal(b, &quot;komisyon_orani&quot;), Database.boolVal(b, &quot;munhasir_mi&quot;, false),
+                Database.str(b, &quot;durum&quot;), id);
+            Database.sendJson(ex, 200, Map.of(&quot;ok&quot;, true));
+        } else if (method.equals(&quot;DELETE&quot;) &amp;&amp; id != null) {
+            Database.executeUpdate(conn, &quot;UPDATE yetki_sozlesmesi SET durum = &#x27;Iptal&#x27; WHERE yetki_id = ?&quot;, id);
+            Database.sendJson(ex, 200, Map.of(&quot;ok&quot;, true, &quot;message&quot;, &quot;Yetki sözleşmesi iptal edildi.&quot;));
+        }
+    }
+
+    // --- 3. İLANLAR MODÜLÜ (fn_ilan_yayinla &amp; trg_ilan_fiyat_gecmisi) ---
+    private static void handleListings(HttpExchange ex, Connection conn, AuthHandler.SessionUser user, String path, String method, Map&lt;String, String&gt; query)
+            throws SQLException, IOException {
+        if (path.matches(&quot;/api/listings/\\d+/history&quot;) &amp;&amp; method.equals(&quot;GET&quot;)) {
+            Integer id = extractId(path, &quot;/api/listings&quot;);
+            List&lt;Map&lt;String, Object&gt;&gt; hist = Database.queryList(conn,
+                &quot;&quot;&quot;
+                SELECT fg.gecmis_id, fg.eski_fiyat, fg.yeni_fiyat,
+                       TO_CHAR(fg.degisim_tarihi, &#x27;YYYY-MM-DD HH24:MI:SS&#x27;) AS degisim_tarihi,
+                       COALESCE(k.kullanici_adi, &#x27;Sistem&#x27;) AS degistiren
+                FROM ilan_fiyat_gecmisi fg
+                LEFT JOIN kullanici k ON k.kullanici_id = fg.degistiren_id
+                WHERE fg.ilan_id = ?
+                ORDER BY fg.gecmis_id DESC
+                &quot;&quot;&quot;, id);
+            Database.sendJson(ex, 200, hist);
+            return;
+        }
+        Integer id = extractId(path, &quot;/api/listings&quot;);
+        if (method.equals(&quot;GET&quot;)) {
+            String q = emptyToNull(query.get(&quot;q&quot;));
+            String durum = emptyToNull(query.get(&quot;durum&quot;));
+            String tip = emptyToNull(query.get(&quot;ilan_tipi&quot;));
+            List&lt;Map&lt;String, Object&gt;&gt; rows = Database.queryList(conn,
+                &quot;&quot;&quot;
+                SELECT i.*, g.tur, g.metrekare, g.adres, g.mahalle, il.ilce_adi, s.sehir_adi,
+                       d.ad || &#x27; &#x27; || d.soyad AS danisman_ad_soyad
+                FROM ilan i
+                JOIN gayrimenkul g ON g.gayrimenkul_id = i.gayrimenkul_id
+                JOIN ilce il ON il.ilce_id = g.ilce_id
+                JOIN sehir s ON s.sehir_id = il.sehir_id
+                JOIN danisman d ON d.danisman_id = i.danisman_id
+                WHERE (? = TRUE OR i.danisman_id = ?)
+                  AND (?::VARCHAR IS NULL OR i.durum = ?)
+                  AND (?::VARCHAR IS NULL OR i.ilan_tipi = ?)
+                  AND (?::VARCHAR IS NULL OR g.adres ILIKE &#x27;%&#x27; || ? || &#x27;%&#x27; OR il.ilce_adi ILIKE &#x27;%&#x27; || ? || &#x27;%&#x27; OR g.tur ILIKE &#x27;%&#x27; || ? || &#x27;%&#x27;)
+                ORDER BY i.ilan_id DESC
+                &quot;&quot;&quot;, user.isYonetici(), user.danismanId, durum, durum, tip, tip, q, q, q, q);
+            Database.sendJson(ex, 200, rows);
+        } else if (method.equals(&quot;POST&quot;)) {
+            Map&lt;String, Object&gt; b = Database.parseJsonObject(Database.readBody(ex));
+            Integer danismanId = user.isYonetici() ? Database.intVal(b, &quot;danisman_id&quot;) : user.danismanId;
+            Map&lt;String, Object&gt; res = Database.queryOne(conn,
+                &quot;SELECT fn_ilan_yayinla(?, ?, ?, ?) AS ilan_id&quot;,
+                Database.intVal(b, &quot;gayrimenkul_id&quot;), danismanId,
+                Database.str(b, &quot;ilan_tipi&quot;), Database.decVal(b, &quot;fiyat&quot;));
+            Database.sendJson(ex, 201, res);
+        } else if (method.equals(&quot;PUT&quot;) &amp;&amp; id != null) {
+            Map&lt;String, Object&gt; b = Database.parseJsonObject(Database.readBody(ex));
+            Database.executeUpdate(conn,
+                &quot;UPDATE ilan SET fiyat = ?, durum = COALESCE(?, durum), ilan_tipi = COALESCE(?, ilan_tipi) WHERE ilan_id = ?&quot;,
+                Database.decVal(b, &quot;fiyat&quot;), Database.str(b, &quot;durum&quot;), Database.str(b, &quot;ilan_tipi&quot;), id);
+            Database.sendJson(ex, 200, Map.of(&quot;ok&quot;, true));
+        } else if (method.equals(&quot;DELETE&quot;) &amp;&amp; id != null) {
+            Database.executeUpdate(conn, &quot;UPDATE ilan SET durum = &#x27;Iptal&#x27; WHERE ilan_id = ?&quot;, id);
+            Database.sendJson(ex, 200, Map.of(&quot;ok&quot;, true));
+        }
+    }
+
+    // --- 4. MÜŞTERİLER MODÜLÜ ---
+    private static void handleCustomers(HttpExchange ex, Connection conn, String path, String method, Map&lt;String, String&gt; query)
+            throws SQLException, IOException {
+        Integer id = extractId(path, &quot;/api/customers&quot;);
+        if (method.equals(&quot;GET&quot;)) {
+            String q = emptyToNull(query.get(&quot;q&quot;));
+            String tip = emptyToNull(query.get(&quot;musteri_tipi&quot;));
+            List&lt;Map&lt;String, Object&gt;&gt; rows = Database.queryList(conn,
+                &quot;&quot;&quot;
+                SELECT * FROM musteri
+                WHERE (?::VARCHAR IS NULL OR musteri_tipi = ?)
+                  AND (?::VARCHAR IS NULL OR ad ILIKE &#x27;%&#x27; || ? || &#x27;%&#x27; OR soyad ILIKE &#x27;%&#x27; || ? || &#x27;%&#x27; OR telefon ILIKE &#x27;%&#x27; || ? || &#x27;%&#x27;)
+                ORDER BY musteri_id DESC
+                &quot;&quot;&quot;, tip, tip, q, q, q, q);
+            Database.sendJson(ex, 200, rows);
+        } else if (method.equals(&quot;POST&quot;)) {
+            Map&lt;String, Object&gt; b = Database.parseJsonObject(Database.readBody(ex));
+            Map&lt;String, Object&gt; row = Database.queryOne(conn,
+                &quot;INSERT INTO musteri (ad, soyad, telefon, email, musteri_tipi) VALUES (?, ?, ?, ?, ?) RETURNING musteri_id&quot;,
+                Database.str(b, &quot;ad&quot;), Database.str(b, &quot;soyad&quot;), Database.str(b, &quot;telefon&quot;),
+                Database.str(b, &quot;email&quot;), Database.str(b, &quot;musteri_tipi&quot;));
+            Database.sendJson(ex, 201, row);
+        } else if (method.equals(&quot;PUT&quot;) &amp;&amp; id != null) {
+            Map&lt;String, Object&gt; b = Database.parseJsonObject(Database.readBody(ex));
+            Database.executeUpdate(conn,
+                &quot;UPDATE musteri SET ad = ?, soyad = ?, telefon = ?, email = ?, musteri_tipi = ? WHERE musteri_id = ?&quot;,
+                Database.str(b, &quot;ad&quot;), Database.str(b, &quot;soyad&quot;), Database.str(b, &quot;telefon&quot;),
+                Database.str(b, &quot;email&quot;), Database.str(b, &quot;musteri_tipi&quot;), id);
+            Database.sendJson(ex, 200, Map.of(&quot;ok&quot;, true));
+        } else if (method.equals(&quot;DELETE&quot;) &amp;&amp; id != null) {
+            Database.executeUpdate(conn, &quot;DELETE FROM musteri WHERE musteri_id = ?&quot;, id);
+            Database.sendJson(ex, 200, Map.of(&quot;ok&quot;, true));
+        }
+    }
+
+    // --- 5. RANDEVULAR MODÜLÜ (trg_randevu_cakisma_kontrol) ---
+    private static void handleAppointments(HttpExchange ex, Connection conn, AuthHandler.SessionUser user, String path, String method, Map&lt;String, String&gt; query)
+            throws SQLException, IOException {
+        Integer id = extractId(path, &quot;/api/appointments&quot;);
+        if (method.equals(&quot;GET&quot;)) {
+            String q = emptyToNull(query.get(&quot;q&quot;));
+            String durum = emptyToNull(query.get(&quot;durum&quot;));
+            List&lt;Map&lt;String, Object&gt;&gt; rows = Database.queryList(conn,
+                &quot;&quot;&quot;
+                SELECT r.randevu_id, r.ilan_id, r.musteri_id, r.danisman_id,
+                       TO_CHAR(r.randevu_zamani, &#x27;YYYY-MM-DD&quot;T&quot;HH24:MI&#x27;) AS randevu_zamani_iso,
+                       TO_CHAR(r.randevu_zamani, &#x27;YYYY-MM-DD HH24:MI&#x27;) AS randevu_zamani,
+                       r.durum,
+                       m.ad || &#x27; &#x27; || m.soyad AS musteri_ad_soyad,
+                       d.ad || &#x27; &#x27; || d.soyad AS danisman_ad_soyad,
+                       g.tur || &#x27; - &#x27; || il.ilce_adi AS ilan_ozet
+                FROM randevu r
+                JOIN musteri m ON m.musteri_id = r.musteri_id
+                JOIN danisman d ON d.danisman_id = r.danisman_id
+                JOIN ilan i ON i.ilan_id = r.ilan_id
+                JOIN gayrimenkul g ON g.gayrimenkul_id = i.gayrimenkul_id
+                JOIN ilce il ON il.ilce_id = g.ilce_id
+                WHERE (? = TRUE OR r.danisman_id = ?)
+                  AND (?::VARCHAR IS NULL OR r.durum = ?)
+                  AND (?::VARCHAR IS NULL OR m.ad ILIKE &#x27;%&#x27; || ? || &#x27;%&#x27; OR m.soyad ILIKE &#x27;%&#x27; || ? || &#x27;%&#x27; OR il.ilce_adi ILIKE &#x27;%&#x27; || ? || &#x27;%&#x27;)
+                ORDER BY r.randevu_zamani DESC
+                &quot;&quot;&quot;, user.isYonetici(), user.danismanId, durum, durum, q, q, q, q);
+            Database.sendJson(ex, 200, rows);
+        } else if (method.equals(&quot;POST&quot;)) {
+            Map&lt;String, Object&gt; b = Database.parseJsonObject(Database.readBody(ex));
+            Integer danismanId = user.isYonetici() ? Database.intVal(b, &quot;danisman_id&quot;) : user.danismanId;
+            Map&lt;String, Object&gt; row = Database.queryOne(conn,
+                &quot;INSERT INTO randevu (ilan_id, musteri_id, danisman_id, randevu_zamani, durum) VALUES (?, ?, ?, ?, &#x27;Planlandi&#x27;) RETURNING randevu_id&quot;,
+                Database.intVal(b, &quot;ilan_id&quot;), Database.intVal(b, &quot;musteri_id&quot;),
+                danismanId, Database.tsVal(b, &quot;randevu_zamani&quot;));
+            Database.sendJson(ex, 201, row);
+        } else if (method.equals(&quot;PUT&quot;) &amp;&amp; id != null) {
+            Map&lt;String, Object&gt; b = Database.parseJsonObject(Database.readBody(ex));
+            Database.executeUpdate(conn,
+                &quot;UPDATE randevu SET randevu_zamani = COALESCE(?::TIMESTAMP, randevu_zamani), durum = ? WHERE randevu_id = ?&quot;,
+                Database.tsVal(b, &quot;randevu_zamani&quot;), Database.str(b, &quot;durum&quot;), id);
+            Database.sendJson(ex, 200, Map.of(&quot;ok&quot;, true));
+        } else if (method.equals(&quot;DELETE&quot;) &amp;&amp; id != null) {
+            Database.executeUpdate(conn, &quot;DELETE FROM randevu WHERE randevu_id = ?&quot;, id);
+            Database.sendJson(ex, 200, Map.of(&quot;ok&quot;, true));
+        }
+    }
+
+    // --- 6. SÖZLEŞMELER, ÖDEMELER &amp; KOMİSYONLAR (fn_sozlesme_imzala &amp; fn_odeme_tahsil_et) ---
+    private static void handleContracts(HttpExchange ex, Connection conn, AuthHandler.SessionUser user, String path, String method, Map&lt;String, String&gt; query)
+            throws SQLException, IOException {
+        Integer id = extractId(path, &quot;/api/contracts&quot;);
+        if (method.equals(&quot;GET&quot;)) {
+            String q = emptyToNull(query.get(&quot;q&quot;));
+            String tip = emptyToNull(query.get(&quot;sozlesme_tipi&quot;));
+            List&lt;Map&lt;String, Object&gt;&gt; rows = Database.queryList(conn,
+                &quot;&quot;&quot;
+                SELECT sz.*, m.ad || &#x27; &#x27; || m.soyad AS musteri_ad_soyad,
+                       d.ad || &#x27; &#x27; || d.soyad AS danisman_ad_soyad,
+                       g.tur || &#x27; - &#x27; || il.ilce_adi || &#x27; / &#x27; || COALESCE(g.mahalle,&#x27;&#x27;) AS gayrimenkul_ozet
+                FROM sozlesme sz
+                JOIN musteri m ON m.musteri_id = sz.musteri_id
+                JOIN danisman d ON d.danisman_id = sz.danisman_id
+                JOIN ilan i ON i.ilan_id = sz.ilan_id
+                JOIN gayrimenkul g ON g.gayrimenkul_id = i.gayrimenkul_id
+                JOIN ilce il ON il.ilce_id = g.ilce_id
+                WHERE (? = TRUE OR sz.danisman_id = ?)
+                  AND (?::VARCHAR IS NULL OR sz.sozlesme_tipi = ?)
+                  AND (?::VARCHAR IS NULL OR m.ad ILIKE &#x27;%&#x27; || ? || &#x27;%&#x27; OR m.soyad ILIKE &#x27;%&#x27; || ? || &#x27;%&#x27; OR il.ilce_adi ILIKE &#x27;%&#x27; || ? || &#x27;%&#x27;)
+                ORDER BY sz.sozlesme_id DESC
+                &quot;&quot;&quot;, user.isYonetici(), user.danismanId, tip, tip, q, q, q, q);
+            Database.sendJson(ex, 200, rows);
+        } else if (method.equals(&quot;POST&quot;)) {
+            Map&lt;String, Object&gt; b = Database.parseJsonObject(Database.readBody(ex));
+            Map&lt;String, Object&gt; res = Database.queryOne(conn,
+                &quot;SELECT fn_sozlesme_imzala(?, ?, ?, ?, ?) AS sozlesme_id&quot;,
+                Database.intVal(b, &quot;ilan_id&quot;), Database.intVal(b, &quot;musteri_id&quot;),
+                Database.decVal(b, &quot;depozito&quot;), Database.dateVal(b, &quot;bitis_tarihi&quot;),
+                Database.decVal(b, &quot;tutar&quot;));
+            Database.sendJson(ex, 201, res);
+        } else if (method.equals(&quot;PUT&quot;) &amp;&amp; id != null) {
+            Map&lt;String, Object&gt; b = Database.parseJsonObject(Database.readBody(ex));
+            Database.executeUpdate(conn, &quot;UPDATE sozlesme SET durum = ? WHERE sozlesme_id = ?&quot;, Database.str(b, &quot;durum&quot;), id);
+            Database.sendJson(ex, 200, Map.of(&quot;ok&quot;, true));
+        } else if (method.equals(&quot;DELETE&quot;) &amp;&amp; id != null) {
+            // Fiziksel silme tetikleyici (trg_sozlesme_silme_engelle) tarafindan engellenir;
+            // eger ?iptal=true gelirse durumu &#x27;Iptal&#x27; yapar.
+            if (&quot;true&quot;.equals(query.get(&quot;iptal&quot;))) {
+                Database.executeUpdate(conn, &quot;UPDATE sozlesme SET durum = &#x27;Iptal&#x27; WHERE sozlesme_id = ?&quot;, id);
+                Database.sendJson(ex, 200, Map.of(&quot;ok&quot;, true));
+            } else {
+                Database.executeUpdate(conn, &quot;DELETE FROM sozlesme WHERE sozlesme_id = ?&quot;, id);
+                Database.sendJson(ex, 200, Map.of(&quot;ok&quot;, true));
+            }
+        }
+    }
+
+    private static void handlePayments(HttpExchange ex, Connection conn, AuthHandler.SessionUser user, String path, String method, Map&lt;String, String&gt; query)
+            throws SQLException, IOException {
+        if (path.matches(&quot;/api/payments/\\d+/collect&quot;) &amp;&amp; method.equals(&quot;POST&quot;)) {
+            Integer id = extractId(path, &quot;/api/payments&quot;);
+            Map&lt;String, Object&gt; b = Database.parseJsonObject(Database.readBody(ex));
+            java.sql.Date odemeTarihi = Database.dateVal(b, &quot;odeme_tarihi&quot;);
+            Map&lt;String, Object&gt; res = Database.queryOne(conn,
+                &quot;SELECT fn_odeme_tahsil_et(?, ?, COALESCE(?::DATE, CURRENT_DATE)) AS gecikme_tutari&quot;,
+                id, Database.str(b, &quot;odeme_yontemi&quot;), odemeTarihi);
+            Database.sendJson(ex, 200, res);
+            return;
+        }
+        if (method.equals(&quot;GET&quot;)) {
+            String durum = emptyToNull(query.get(&quot;durum&quot;));
+            List&lt;Map&lt;String, Object&gt;&gt; rows = Database.queryList(conn,
+                &quot;&quot;&quot;
+                SELECT o.*, sz.sozlesme_tipi, m.ad || &#x27; &#x27; || m.soyad AS musteri_ad_soyad
+                FROM odeme o
+                JOIN sozlesme sz ON sz.sozlesme_id = o.sozlesme_id
+                JOIN musteri m ON m.musteri_id = sz.musteri_id
+                WHERE (? = TRUE OR sz.danisman_id = ?)
+                  AND (?::VARCHAR IS NULL OR (?::VARCHAR = &#x27;Odendi&#x27; AND o.odendi_mi = TRUE) OR (?::VARCHAR = &#x27;Bekliyor&#x27; AND o.odendi_mi = FALSE))
+                ORDER BY o.odendi_mi ASC, o.vade_tarihi ASC
+                &quot;&quot;&quot;, user.isYonetici(), user.danismanId, durum, durum, durum);
+            Database.sendJson(ex, 200, rows);
+        }
+    }
+
+    private static void handleCommissions(HttpExchange ex, Connection conn, AuthHandler.SessionUser user, Map&lt;String, String&gt; query)
+            throws SQLException, IOException {
+        List&lt;Map&lt;String, Object&gt;&gt; rows = Database.queryList(conn,
+            &quot;&quot;&quot;
+            SELECT k.*, d.ad || &#x27; &#x27; || d.soyad AS danisman_ad_soyad, sz.sozlesme_tipi
+            FROM komisyon k
+            JOIN danisman d ON d.danisman_id = k.danisman_id
+            JOIN sozlesme sz ON sz.sozlesme_id = k.sozlesme_id
+            WHERE (? = TRUE OR k.danisman_id = ?)
+            ORDER BY k.komisyon_id DESC
+            &quot;&quot;&quot;, user.isYonetici(), user.danismanId);
+        Database.sendJson(ex, 200, rows);
+    }
+
+    // --- 7. KULLANICILAR &amp; DANIŞMANLAR ---
+    private static void handleUsers(HttpExchange ex, Connection conn, String path, String method, Map&lt;String, String&gt; query)
+            throws SQLException, IOException {
+        Integer id = extractId(path, &quot;/api/users&quot;);
+        if (method.equals(&quot;GET&quot;)) {
+            String q = emptyToNull(query.get(&quot;q&quot;));
+            List&lt;Map&lt;String, Object&gt;&gt; rows = Database.queryList(conn,
+                &quot;&quot;&quot;
+                SELECT k.kullanici_id, k.kullanici_adi, k.rol, k.danisman_id, k.aktif_mi,
+                       TO_CHAR(k.son_giris, &#x27;YYYY-MM-DD HH24:MI&#x27;) AS son_giris,
+                       COALESCE(d.ad || &#x27; &#x27; || d.soyad, &#x27;-&#x27;) AS danisman_ad_soyad
+                FROM kullanici k
+                LEFT JOIN danisman d ON d.danisman_id = k.danisman_id
+                WHERE (?::VARCHAR IS NULL OR k.kullanici_adi ILIKE &#x27;%&#x27; || ? || &#x27;%&#x27; OR COALESCE(d.ad, &#x27;&#x27;) ILIKE &#x27;%&#x27; || ? || &#x27;%&#x27;)
+                ORDER BY k.kullanici_id ASC
+                &quot;&quot;&quot;, q, q, q);
+            Database.sendJson(ex, 200, rows);
+        } else if (method.equals(&quot;POST&quot;)) {
+            Map&lt;String, Object&gt; b = Database.parseJsonObject(Database.readBody(ex));
+            String sifre = Database.str(b, &quot;sifre&quot;);
+            if (sifre == null) sifre = &quot;123456&quot;;
+            Map&lt;String, Object&gt; row = Database.queryOne(conn,
+                &quot;&quot;&quot;
+                INSERT INTO kullanici (kullanici_adi, sifre_hash, rol, danisman_id, aktif_mi)
+                VALUES (?, ?, ?, ?, TRUE) RETURNING kullanici_id
+                &quot;&quot;&quot;,
+                Database.str(b, &quot;kullanici_adi&quot;), Database.sha256(sifre),
+                Database.str(b, &quot;rol&quot;), Database.intVal(b, &quot;danisman_id&quot;));
+            Database.sendJson(ex, 201, row);
+        } else if (method.equals(&quot;PUT&quot;) &amp;&amp; id != null) {
+            Map&lt;String, Object&gt; b = Database.parseJsonObject(Database.readBody(ex));
+            String yeniSifre = Database.str(b, &quot;sifre&quot;);
+            if (yeniSifre != null) {
+                Database.executeUpdate(conn,
+                    &quot;UPDATE kullanici SET rol = ?, danisman_id = ?, aktif_mi = ?, sifre_hash = ? WHERE kullanici_id = ?&quot;,
+                    Database.str(b, &quot;rol&quot;), Database.intVal(b, &quot;danisman_id&quot;),
+                    Database.boolVal(b, &quot;aktif_mi&quot;, true), Database.sha256(yeniSifre), id);
+            } else {
+                Database.executeUpdate(conn,
+                    &quot;UPDATE kullanici SET rol = ?, danisman_id = ?, aktif_mi = ? WHERE kullanici_id = ?&quot;,
+                    Database.str(b, &quot;rol&quot;), Database.intVal(b, &quot;danisman_id&quot;),
+                    Database.boolVal(b, &quot;aktif_mi&quot;, true), id);
+            }
+            Database.sendJson(ex, 200, Map.of(&quot;ok&quot;, true));
+        } else if (method.equals(&quot;DELETE&quot;) &amp;&amp; id != null) {
+            // İş Kuralı 30: Kullanıcılar silinmez, pasife alınır
+            Database.executeUpdate(conn, &quot;UPDATE kullanici SET aktif_mi = FALSE WHERE kullanici_id = ?&quot;, id);
+            Database.sendJson(ex, 200, Map.of(&quot;ok&quot;, true));
+        }
+    }
+
+    private static void handleAdvisors(HttpExchange ex, Connection conn, AuthHandler.SessionUser user, String path, String method)
+            throws SQLException, IOException {
+        if (method.equals(&quot;GET&quot;)) {
+            List&lt;Map&lt;String, Object&gt;&gt; rows = Database.queryList(conn,
+                &quot;SELECT * FROM danisman ORDER BY danisman_id ASC&quot;);
+            Database.sendJson(ex, 200, rows);
+        } else if (method.equals(&quot;POST&quot;) &amp;&amp; user.isYonetici()) {
+            Map&lt;String, Object&gt; b = Database.parseJsonObject(Database.readBody(ex));
+            Map&lt;String, Object&gt; row = Database.queryOne(conn,
+                &quot;INSERT INTO danisman (ad, soyad, telefon, email, prim_orani, ise_giris_tarihi) VALUES (?, ?, ?, ?, ?, ?) RETURNING danisman_id&quot;,
+                Database.str(b, &quot;ad&quot;), Database.str(b, &quot;soyad&quot;), Database.str(b, &quot;telefon&quot;),
+                Database.str(b, &quot;email&quot;), Database.decVal(b, &quot;prim_orani&quot;), Database.dateVal(b, &quot;ise_giris_tarihi&quot;));
+            Database.sendJson(ex, 201, row);
+        } else {
+            Database.sendError(ex, 403, &quot;Yetkiniz yok.&quot;);
+        }
+    }
+
+    private static Integer parseIntOrNull(String s) {
+        if (s == null || s.isBlank()) return null;
+        return Integer.valueOf(s.trim());
+    }
+
+    private static java.math.BigDecimal parseDecOrNull(String s) {
+        if (s == null || s.isBlank()) return null;
+        return new java.math.BigDecimal(s.trim());
+    }
+
+    private static String emptyToNull(String s) {
+        return (s == null || s.isBlank()) ? null : s.trim();
+    }
+}
+</div>
+
+</body>
+</html>
